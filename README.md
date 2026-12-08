@@ -26,6 +26,13 @@ owl-приложение для omalauncher / Mistral Launcher в стиле **C
 
 <img src="https://raw.githubusercontent.com/Kkoder-Cyclone/oddlist/main/docs/divider.png" width="100%">
 
+### Скриншоты
+| Заметки (примеры — только дизайн) | Граф живьём |
+|---|---|
+| ![](docs/graph.jpg) | ![](docs/graph-view.jpg) |
+
+**Тема:** оформление — фирменная [arch-cyclone-oddframe-theme](https://github.com/Kkoder-Cyclone/arch-cyclone-oddframe-theme) (чёрная бумага, рваные края, оранжевые чернила).
+
 ## Разработчики / Developers
 - **CYCLONE ODDFRAME** · GitHub: [Kkoder-Cyclone](https://github.com/Kkoder-Cyclone)
 - **Claude Code** — co-author (commits carry `Co-Authored-By: Claude Code`)
