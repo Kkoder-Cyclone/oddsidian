@@ -782,7 +782,7 @@ app "ODDsidIan" {
           let show = focusId == "" || n.id == focusId || contains(neigh, n.id)
           let isF = focusId != "" && (n.id == focusId || contains(neigh, n.id))
           if show {
-            Text { text: n.title == "" ? T.untitled : n.title; offset: [tp[i].x - 70, i % 2 == 0 ? tp[i].y - 36 : tp[i].y + 16 + min(8, count(edgesV, e => e.a == i || e.b == i))]; width: 140; align: center; style: small; bold: isF; fontSize: isF ? round(15 * clamp(zoom, 0.6, 1.6)) : round(10 * clamp(zoom, 0.45, 1.4)); color: isF ? "#f7efe1" : focusId == "" ? alpha(#F45113, 0.85) : alpha(#F45113, 0.3) }
+            Text { text: n.title == "" ? T.untitled : first(split(n.title, "\n")); maxLines: 1; offset: [tp[i].x - 70, i % 2 == 0 ? tp[i].y - 36 : tp[i].y + 16 + min(8, count(edgesV, e => e.a == i || e.b == i))]; width: 140; align: center; style: small; bold: isF; fontSize: isF ? round(15 * clamp(zoom, 0.6, 1.6)) : round(10 * clamp(zoom, 0.45, 1.4)); color: isF ? "#f7efe1" : focusId == "" ? alpha(#F45113, 0.85) : alpha(#F45113, 0.3) }
           }
         }
         if count(laid) == 0 { Text { text: "пока пусто — добавь заметку в списке"; offset: [W / 2 - 120, H / 2]; width: 240; align: center; style: small; color: muted } }
@@ -1088,7 +1088,7 @@ app "ODDsidIan" {
           if q == "" || contains(lower(n.title + " " + n.body + " " + n.tags), lower(q)) {
             Column {
               gap: 1
-              Text { text: n.title == "" ? T.untitled : n.title; onTap: { editId = n.id; view = "edit" } }
+              Text { text: n.title == "" ? T.untitled : first(split(n.title, "\n")); maxLines: 1; onTap: { editId = n.id; view = "edit" } }
               Text { text: n.tags; style: small; color: muted }
             }
           }
