@@ -35,9 +35,13 @@
 |---|---|---|
 | <img src="media/ru/graph.png" width="240"/> | <img src="media/ru/focus.png" width="240"/> | <img src="media/ru/files.png" width="240"/> |
 
-| Редактор · `[[вики-ссылки]]` | Мастер подключения | Правый сайдбар |
+| Редактор · `[[вики-ссылки]]` | **Связать заметки** — вручную | Почему связано |
 |---|---|---|
-| <img src="media/ru/editor.png" width="240"/> | <img src="media/ru/wizard.png" width="240"/> | <img src="media/ru/sidebar.png" width="240"/> |
+| <img src="media/ru/editor.png" width="240"/> | <img src="media/ru/links.png" width="240"/> | <img src="media/ru/why.png" width="240"/> |
+
+| Мастер подключения · LLM или подсказки | Правый сайдбар | Заметки |
+|---|---|---|
+| <img src="media/ru/wizard.png" width="240"/> | <img src="media/ru/sidebar.png" width="240"/> | <img src="media/ru/notes.png" width="240"/> |
 
 ## ✨ Возможности
 
@@ -130,13 +134,14 @@ ODDsidIan создан для телефона, на котором **работ
 показал себя. Ничего в этом репозитории не указывает на реальную
 инфраструктуру.
 
-## 🏔 О нас
+## 👥 Разработчики
 
-**ODDsidIan** — часть экосистемы CYCLONE.
+- **Kkoder-Cyclone** — продукт, инфраструктура, айдентика ODDFrame
+- **Claude Code (Atlas)** — агент-разработчик приложения: интерфейс,
+  физика графа, три языка, мастер подключения
+- Дизайн-студия — [cyclonev2.com](https://cyclonev2.com)
 
-Дизайн-студия и разработка — **[cyclonev2.com](https://cyclonev2.com)**
-(айдентика ODDFrame: чёрная бумага + оранжевый).
-
+*Один файл owl, написанный дуэтом человек + агент на телефоне.*
 ## 🎨 Форки
 
 Код — MIT, форкай свободно. **Айдентика ODDFrame** (чёрная бумага, оранжевый

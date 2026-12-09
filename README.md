@@ -35,9 +35,13 @@ a notes vault where every note is a node — and shared tags, name mentions and
 |---|---|---|
 | <img src="media/en/graph.png" width="240"/> | <img src="media/en/focus.png" width="240"/> | <img src="media/en/files.png" width="240"/> |
 
-| Editor · `[[wiki links]]` | Connect wizard | Right sidebar |
+| Editor · `[[wiki links]]` | **Link notes** — by hand | Why linked |
 |---|---|---|
-| <img src="media/en/editor.png" width="240"/> | <img src="media/en/wizard.png" width="240"/> | <img src="media/en/sidebar.png" width="240"/> |
+| <img src="media/en/editor.png" width="240"/> | <img src="media/en/links.png" width="240"/> | <img src="media/en/why.png" width="240"/> |
+
+| Connect wizard · LLM or hints | Right sidebar | Notes |
+|---|---|---|
+| <img src="media/en/wizard.png" width="240"/> | <img src="media/en/sidebar.png" width="240"/> | <img src="media/en/notes.png" width="240"/> |
 
 ## ✨ Features
 
@@ -121,13 +125,14 @@ Every name in the screenshots — `Сервер: core-ru`, `Сервер: edge-u
 `Агент: Вега`, `/home/user/...` — is **fictional**, seeded so the graph
 demonstrates itself. Nothing in this repository points at real infrastructure.
 
-## 🏔 About
+## 👥 Developers
 
-**ODDsidIan** is part of the CYCLONE ecosystem.
+- **Kkoder-Cyclone** — product, infrastructure, the ODDFrame identity
+- **Claude Code (Atlas)** — the agent that designed and built the app:
+  interface, graph physics, trilingual i18n, the onboarding wizard
+- Design studio — [cyclonev2.com](https://cyclonev2.com)
 
-Design studio & development — **[cyclonev2.com](https://cyclonev2.com)**
-(ODDFrame identity, black paper + orange).
-
+*One file of owl, written by a human-agent duo on a phone.*
 ## 🎨 Forking
 
 Code is MIT — fork freely. The **ODDFrame visual identity** (black paper,

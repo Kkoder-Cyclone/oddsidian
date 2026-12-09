@@ -34,9 +34,13 @@
 |---|---|---|
 | <img src="media/zh/graph.png" width="240"/> | <img src="media/zh/focus.png" width="240"/> | <img src="media/zh/files.png" width="240"/> |
 
-| 编辑器 · `[[维基链接]]` | 连接向导 | 右侧边栏 |
+| 编辑器 · `[[维基链接]]` | **关联笔记**——手动 | 为何相连 |
 |---|---|---|
-| <img src="media/zh/editor.png" width="240"/> | <img src="media/zh/wizard.png" width="240"/> | <img src="media/zh/sidebar.png" width="240"/> |
+| <img src="media/zh/editor.png" width="240"/> | <img src="media/zh/links.png" width="240"/> | <img src="media/zh/why.png" width="240"/> |
+
+| 连接向导 · LLM 或提示 | 右侧边栏 | 笔记 |
+|---|---|---|
+| <img src="media/zh/wizard.png" width="240"/> | <img src="media/zh/sidebar.png" width="240"/> | <img src="media/zh/notes.png" width="240"/> |
 
 ## ✨ 功能
 
@@ -121,13 +125,13 @@ ODDsidIan 为一台 **运行编程智能体** 的手机而生。笔记库是它�
 `/home/user/...`——均为 **虚构**，用于让图谱展示自己。本仓库不指向任何
 真实基础设施。
 
-## 🏔 关于
+## 👥 开发者
 
-**ODDsidIan** 是 CYCLONE 生态的一部分。
+- **Kkoder-Cyclone**——产品、基础设施、ODDFrame 视觉识别
+- **Claude Code（Atlas）**——设计并构建本应用的智能体：界面、图谱物理、三语、连接向导
+- 设计工作室——[cyclonev2.com](https://cyclonev2.com)
 
-设计工作室与开发 —— **[cyclonev2.com](https://cyclonev2.com)**
-（ODDFrame 视觉识别：黑纸 + 橙色）。
-
+*一个 owl 文件，由人与智能体组合在手机上写成。*
 ## 🎨 分支
 
 代码为 MIT，随意分支。**ODDFrame 视觉识别**（黑纸、橙色水晶、Days One）
