@@ -98,8 +98,14 @@ looks like after a week of agent work.
 4. First run: press **база** ("vault") — 23 demo notes of a fictional infra setup
    lay down and link themselves. Delete them and write your own.
 5. **Agents, auth out of the box** — pick a client in the launcher's bar, log in
-   once, and the vault becomes its shared memory. Recommended clients:
-   `Claude Code` · `OpenAI Codex` · `OpenCode` · `Qwen Code` · `Oh My Pi` · `Hermes`
+   once, and the vault becomes its shared memory. Recommended clients (TUI language out of the box):
+
+   | client | TUI |
+   |---|---|
+   | `Hermes` | Russian ✓ |
+   | `Qwen Code` | Russian ✓ |
+   | `Claude Code` | English only |
+   | `OpenCode` · `OpenAI Codex` · `Oh My Pi` | not checked |
    (about 15 more ship in the drawer).
 6. **UI out of the box**: English, Русский, 中文 — follows the phone language,
    switchable anytime in the sidebar (EN · RU · 中).
