@@ -1,5 +1,5 @@
 app "ODDsidIan" {
-  meta { owl: 29; description: "ODDsidIan — notes as a living knowledge graph: shared tags, mentions and [[wiki links]] pull thoughts together."; version: "1.2"; license: "MIT"; category: "productivity" }
+  meta { owl: 29; description: "ODDsidIan — notes as a living knowledge graph: shared tags, mentions and [[wiki links]] pull thoughts together. Onboarding wizard connects your infrastructure in 5 steps."; version: "1.3"; license: "MIT"; category: "productivity" }
   title: view == "edit" && open != null ? open.title : view == "graph" ? "граф" : view == "md" ? "файлы базы" : "заметки"
   icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
     <rect width="256" height="256" rx="56" fill="#1A1B26"/>
@@ -42,6 +42,8 @@ app "ODDsidIan" {
   asset icBook = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNCAzaDQuNXYxOEg0ek0xMCAzaDQuNXYxOEgxMHpNMTUuNyA0LjRsNC40LTEuMiAzLjkgMTQuNi00LjQgMS4yeiIvPjwvc3ZnPg=="
   asset icSpark = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIgMi42bDIuNyA2LjEgNi42LjYtNSA0LjQgMS41IDYuNS01LjgtMy41LTUuOCAzLjUgMS41LTYuNS01LTQuNCA2LjYtLjZ6Ii8+PC9zdmc+"
   asset icList = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNCA1aDIuNXYyLjVINHpNOC41IDUuN0gyMHYxLjZIOC41ek00IDEwLjdoMi41djIuNUg0ek04LjUgMTEuNEgyMHYxLjZIOC41ek00IDE2LjRoMi41djIuNUg0ek04LjUgMTcuMUgyMHYxLjZIOC41eiIvPjwvc3ZnPg=="
+  asset icCheck = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNOSAxNi4yTDQuOCAxMmwtMS40IDEuNEw5IDE5IDIxIDdsLTEuNC0xLjR6Ii8+PC9zdmc+"
+  asset icRadio = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIgMmExMCAxMCAwIDEgMCAwIDIwIDEwIDEwIDAgMCAwIDAtMjB6bTAgMThhOCA4IDAgMSAxIDAtMTYgOCA4IDAgMCAxIDAgMTZ6Ii8+PC9zdmc+"
   asset gem = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDIuMkwyMC42IDguNEwxNy4yIDIxLjRINi44TDMuNCA4LjRaIiBmaWxsPSIjRjQ1MTEzIi8+PHBhdGggZD0iTTEyIDIuMkwzLjQgOC40SDIwLjZaIiBmaWxsPSIjRkY4QTUyIi8+PHBhdGggZD0iTTEyIDIuMkw4LjggOC40TDYuOCAyMS40TDMuNCA4LjRaIiBmaWxsPSIjQzkzQzBFIi8+PHBhdGggZD0iTTEyIDIuMkwxNS4yIDguNEwxNy4yIDIxLjRMMjAuNiA4LjRaIiBmaWxsPSIjRTg0ODBGIi8+PHBhdGggZD0iTTguOCA4LjRIMTUuMkwxMiAyMS40WiIgZmlsbD0iI0ZGNkEzMyIvPjxwYXRoIGQ9Ik0xMiAyLjJMOC44IDguNEgxNS4yWiIgZmlsbD0iI0ZGRTFDRSIgZmlsbC1vcGFjaXR5PSIwLjUiLz48L3N2Zz4="
 
   state notes = [] persist
@@ -76,6 +78,13 @@ app "ODDsidIan" {
   state panGY = 0
   state prevSim = [] persist
   state arranging = false
+  state wiz = 0
+  state wHost = ""
+  state wEdgeOn = false
+  state wEdge = ""
+  state wStore = ""
+  state wAgents = ""
+  state wJour = false
   source now = clock every 1s
   state gq = ""
   state areaF = ""
@@ -85,15 +94,25 @@ app "ODDsidIan" {
   state tuiId = ""
   state mds = [
     { p: "/home/user/README.md", h: "О проекте: что это, как запустить, где база", s: 4200, t: 1796696400 },
+    { p: "/home/user/CONTEXT.md", h: "Глобальный контекст: система и правила", s: 6100, t: 1796613600 },
+    { p: "/home/user/RULES.md", h: "Правила агентов: диск, имена, отчёты", s: 5300, t: 1796613600 },
+    { p: "/home/user/INFRA.md", h: "Серверы core-ru и edge-us, сеть", s: 7000, t: 1796613600 },
     { p: "/home/user/ideas.md", h: "Банк идей: пятничный список", s: 1500, t: 1796527200 },
     { p: "/home/user/tasks/TODO.md", h: "Чек-лист задач и планов", s: 1800, t: 1796701800 },
-    { p: "/home/user/tasks/inbox.md", h: "Задания от владельца и графов", s: 900, t: 1796701800 },
+    { p: "/home/user/tasks/inbox.md", h: "Задания падают сюда", s: 900, t: 1796701800 },
     { p: "/home/user/KNOWLEDGE/infra.md", h: "Серверы, сеть, доступы", s: 5200, t: 1796613600 },
     { p: "/home/user/KNOWLEDGE/design.md", h: "Токены, шрифты, тема", s: 2400, t: 1796613600 },
     { p: "/home/user/KNOWLEDGE/standards.md", h: "Как устраивать карты знаний", s: 1900, t: 1796527200 },
+    { p: "/home/user/KNOWLEDGE/rag.md", h: "Поиск, добавление, правила базы", s: 2100, t: 1796613600 },
+    { p: "/home/user/KNOWLEDGE/graph.md", h: "Как растут связи и области", s: 1700, t: 1796696400 },
     { p: "/home/user/memory/agents.md", h: "Правила, доступы, уроки", s: 3100, t: 1796696400 },
+    { p: "/home/user/memory/lessons.md", h: "Что сломалось и как чинили", s: 2600, t: 1796696400 },
+    { p: "/home/user/journal/2026-12-09.md", h: "Борт-журнал за день", s: 900, t: 1796701800 },
+    { p: "/home/user/journal/2026-12-08.md", h: "Борт-журнал: предыдущий день", s: 1100, t: 1796527200 },
     { p: "/home/user/projects/launcher.md", h: "Стек, план, статус", s: 4300, t: 1796696400 },
-    { p: "/home/user/projects/adapter.md", h: "Железо и протоколы", s: 2800, t: 1796527200 }
+    { p: "/home/user/projects/adapter.md", h: "Железо и протоколы", s: 2800, t: 1796527200 },
+    { p: "/home/user/projects/studio.md", h: "Брендбук, сайт, портфолио", s: 3300, t: 1796527200 },
+    { p: "/home/user/projects/website.md", h: "Разделы и публикация", s: 2200, t: 1796527200 }
   ]
 
   // заметка без пустых тегов, в нижнем регистре
@@ -111,15 +130,25 @@ app "ODDsidIan" {
   // мд-карта: чем известный файл отвечает; для остальных подсказку даёт md-scan.py (первая строка или description из шапки)
   let mdDesc = [
     { p: "/home/user/README.md", d: "О проекте: что это, как запустить, где база." },
+    { p: "/home/user/CONTEXT.md", d: "Глобальный контекст: система, инфраструктура, правила." },
+    { p: "/home/user/RULES.md", d: "Правила агентов: диск, имена, отчёты, база." },
+    { p: "/home/user/INFRA.md", d: "Инфраструктура: серверы core-ru и edge-us, сеть." },
     { p: "/home/user/ideas.md", d: "Банк идей: пятничный список на тему автоматизации." },
     { p: "/home/user/tasks/TODO.md", d: "TODO: чек-лист задач и планов." },
     { p: "/home/user/tasks/inbox.md", d: "Инбокс: задания падают сюда, агенты читают при старте." },
     { p: "/home/user/KNOWLEDGE/infra.md", d: "Инфраструктура: серверы, сеть, доступы." },
     { p: "/home/user/KNOWLEDGE/design.md", d: "Дизайн-система: токены, шрифты, тема." },
     { p: "/home/user/KNOWLEDGE/standards.md", d: "Стандарты: как устраивать карты знаний." },
+    { p: "/home/user/KNOWLEDGE/rag.md", d: "RAG-хранилище: поиск, добавление, правила." },
+    { p: "/home/user/KNOWLEDGE/graph.md", d: "Живой граф: как растут связи и области." },
     { p: "/home/user/memory/agents.md", d: "Память агентов: правила, доступы, уроки." },
+    { p: "/home/user/memory/lessons.md", d: "Уроки недели: что сломалось и как чинили." },
+    { p: "/home/user/journal/2026-12-09.md", d: "Борт-журнал: что сделано за день." },
+    { p: "/home/user/journal/2026-12-08.md", d: "Борт-журнал: предыдущий день." },
     { p: "/home/user/projects/launcher.md", d: "Проект лаунчера: стек, план, статус." },
-    { p: "/home/user/projects/adapter.md", d: "Проект адаптера: железо и протоколы." }
+    { p: "/home/user/projects/adapter.md", d: "Проект адаптера: железо и протоколы." },
+    { p: "/home/user/projects/studio.md", d: "Студия ODDFrame: брендбук, сайт, портфолио." },
+    { p: "/home/user/projects/website.md", d: "Сайт студии: разделы и публикация." }
   ]
   let mdAll = sortBy(mds ?? [], m => lower(m.p))
   let mdRows = map(mdAll, m => { p: m.p, n: last(split(m.p, "/")), h: m.h, s: m.s, t: m.t, d: find(mdDesc, x => x.p == m.p) != null ? find(mdDesc, x => x.p == m.p).d : (m.h == "" ? "пояснения нет — загляни внутрь" : m.h) })
@@ -128,7 +157,7 @@ app "ODDsidIan" {
   let mdTasks = filter(mdHit, m => contains(m.p, "/tasks/"))
   let mdKnow = filter(mdHit, m => contains(m.p, "/KNOWLEDGE/"))
   let mdMem = filter(mdHit, m => contains(m.p, "/memory/"))
-  let mdProj = filter(mdHit, m => contains(m.p, "/projects/") || contains(m.p, "/repos/"))
+  let mdProj = filter(mdHit, m => contains(m.p, "/projects/"))
 
   component MdRow(m) {
     Column {
@@ -582,6 +611,92 @@ app "ODDsidIan" {
       }
       Spacer { height: screenInset }
     }
+  } else if view == "wiz" {
+    Column {
+      fill: true
+      padding: [16, 14]
+      gap: 10
+      Row {
+        gap: 8
+        align: center
+        Image { src: gem; height: 24 }
+        Text { text: wiz == 5 ? "ГОТОВО К СБОРКЕ" : "ПОДКЛЮЧЕНИЕ · ШАГ ${wiz} ИЗ 5"; weight: 1; font: mono; fontSize: 13; bold: true; color: accent }
+        Box { onTap: { view = "list"; wiz = 0 }; padding: [5, 8]; background: alpha(#F45113, 0.12); border: 1; borderColor: alpha(#F45113, 0.45); radius: 8; Image { src: icClose; size: 13; tint: accent } }
+      }
+      Row {
+        gap: 5
+        for i in range(5) {
+          Box { width: wiz > i ? 30 : 14; height: 6; radius: 3; background: wiz > i ? accent : alpha(#F45113, 0.22) }
+        }
+      }
+      if wiz == 1 {
+        Text { text: "Главная машина — как зовём?"; fontSize: 24; color: #f7efe1 }
+        Text { text: "Центр твоей карты: сервер, ПК или сам телефон."; style: small; color: muted }
+        Input { text: wHost; placeholder: "например, core"; fontSize: 16; clear: false; onChange: wHost = value }
+      }
+      if wiz == 2 {
+        Text { text: "Вторая машина есть?"; fontSize: 24; color: #f7efe1 }
+        Text { text: "Пограничный сервер, домашний ПК, VPS — любая вторая точка."; style: small; color: muted }
+        Box { onTap: { wEdgeOn = false; wEdge = "" }; padding: [10, 12]; background: !wEdgeOn ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: !wEdgeOn ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: !wEdgeOn ? icCheck : icRadio; size: 18; tint: !wEdgeOn ? accent : muted }; Text { text: "Только одна"; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wEdgeOn = true; padding: [10, 12]; background: wEdgeOn ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wEdgeOn ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wEdgeOn ? icCheck : icRadio; size: 18; tint: wEdgeOn ? accent : muted }; Text { text: "Есть вторая"; font: mono; fontSize: 13; color: #f7efe1 } } }
+        if wEdgeOn {
+          Input { text: wEdge; placeholder: "например, edge"; fontSize: 16; clear: false; onChange: wEdge = value }
+        }
+      }
+      if wiz == 3 {
+        Text { text: "Где живут знания?"; fontSize: 24; color: #f7efe1 }
+        Text { text: "Один выбор — потом добавишь ещё."; style: small; color: muted }
+        Box { onTap: wStore = "rag"; padding: [10, 12]; background: wStore == "rag" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wStore == "rag" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wStore == "rag" ? icCheck : icRadio; size: 18; tint: wStore == "rag" ? accent : muted }; Text { text: "RAG на сервере"; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wStore = "md"; padding: [10, 12]; background: wStore == "md" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wStore == "md" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wStore == "md" ? icCheck : icRadio; size: 18; tint: wStore == "md" ? accent : muted }; Text { text: "Markdown-файлы"; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wStore = "off"; padding: [10, 12]; background: wStore == "off" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wStore == "off" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wStore == "off" ? icCheck : icRadio; size: 18; tint: wStore == "off" ? accent : muted }; Text { text: "Позже"; font: mono; fontSize: 13; color: #f7efe1 } } }
+      }
+      if wiz == 4 {
+        Text { text: "Кто помогает?"; fontSize: 24; color: #f7efe1 }
+        Box { onTap: wAgents = "phone"; padding: [10, 12]; background: wAgents == "phone" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wAgents == "phone" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wAgents == "phone" ? icCheck : icRadio; size: 18; tint: wAgents == "phone" ? accent : muted }; Text { text: "Агенты на телефоне"; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wAgents = "bots"; padding: [10, 12]; background: wAgents == "bots" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wAgents == "bots" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wAgents == "bots" ? icCheck : icRadio; size: 18; tint: wAgents == "bots" ? accent : muted }; Text { text: "Внешние боты"; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wAgents = "solo"; padding: [10, 12]; background: wAgents == "solo" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wAgents == "solo" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wAgents == "solo" ? icCheck : icRadio; size: 18; tint: wAgents == "solo" ? accent : muted }; Text { text: "Пока сам"; font: mono; fontSize: 13; color: #f7efe1 } } }
+      }
+      if wiz == 5 {
+        Text { text: "Журнал работ?"; fontSize: 24; color: #f7efe1 }
+        Box { onTap: wJour = true; padding: [10, 12]; background: wJour ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wJour ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wJour ? icCheck : icRadio; size: 18; tint: wJour ? accent : muted }; Text { text: "Включить борт-журнал"; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wJour = false; padding: [10, 12]; background: !wJour ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: !wJour ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: !wJour ? icCheck : icRadio; size: 18; tint: !wJour ? accent : muted }; Text { text: "Без журнала"; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Text { text: "Дальше соберу граф из ответов — и покажу целиком."; style: small; color: muted }
+      }
+      Spacer { weight: 1 }
+      Row {
+        gap: 8
+        if wiz > 1 {
+          Box { onTap: wiz = wiz - 1; padding: [10, 12]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 10; Text { text: "← назад"; font: mono; fontSize: 11; color: #f7efe1 } }
+        }
+        Box { weight: 1; padding: [12, 12]; background: wiz == 5 ? accent : alpha(#F45113, 0.16); border: 1; borderColor: wiz == 5 ? accent : alpha(#F45113, 0.45); radius: 10; Text { text: wiz == 5 ? "⛰ СОБРАТЬ ГРАФ" : "ДАЛЕЕ →"; font: mono; fontSize: 13; bold: true; color: wiz == 5 ? #181615 : #f7efe1; align: center }; onTap: {
+          if wiz < 5 {
+            if wiz == 1 && trim(wHost) == "" { wHost = "core" }
+            wiz = wiz + 1
+          } else {
+            let host = trim(wHost) == "" ? "core" : trim(wHost)
+            let edge = wEdgeOn && trim(wEdge) != "" ? trim(wEdge) : ""
+            let storeT = wStore == "rag" ? "RAG-хранилище" : wStore == "md" ? "Хранилище MD" : "Хранилище"
+            let storeB = wStore == "rag" ? "Поиск и добавление фактов на Сервер: " + host + ". Правило: факт плюс источник." : wStore == "md" ? "Markdown-файлы рядом с заметками и кодом." : "Выберу хранилище позже."
+            let agentsT = wAgents == "phone" ? "Агенты на телефоне" : wAgents == "bots" ? "Внешние боты" : "Один оператор"
+            let fresh = [
+              { id: "${now}-w-a", title: "Область: инфраструктура", body: "Мой мир: машины, хранилище, помощники.", tags: "область, инфраструктура", upd: now },
+              { id: "${now}-w-h", title: "Сервер: " + host, body: "Главная машина. Связан: " + storeT + ", Агенты.", tags: "инфраструктура, сервер", upd: now },
+              edge != "" ? { id: "${now}-w-e", title: "Сервер: " + edge, body: "Вторая точка. Связан: Сервер: " + host + ".", tags: "инфраструктура, сервер", upd: now } : null,
+              { id: "${now}-w-s", title: storeT, body: storeB, tags: "инфраструктура, знания", upd: now },
+              wAgents != "" ? { id: "${now}-w-g", title: agentsT, body: "Помощники работают поверх " + storeT + ". Связан: Агенты.", tags: "агенты", upd: now } : null,
+              wJour ? { id: "${now}-w-j", title: "Борт-журнал", body: "Запись до и после работ на Сервер: " + host + ".", tags: "ритуалы, знания", upd: now } : null
+            ].filter(n => n != null)
+            notes = fresh + notes
+            view = "graph"
+            focusId = fresh[1].id
+            cool = 1
+            coolN = count(laid)
+            wiz = 0
+          }
+        } }
+      }
+      Spacer { height: screenInset }
+    }
   } else {
     Column {
       gap: 8
@@ -632,8 +747,9 @@ app "ODDsidIan" {
           }
         }
         if count(notes) == 0 {
-          Text { text: "Заметок нет. Создай первую или заложи нашу инфраструктуру кнопкой ниже."; style: small; color: muted }
-          Box { padding: [7, 10]; background: alpha(#F45113, 0.12); border: 1; borderColor: alpha(#F45113, 0.5); radius: 8; Row { gap: 5; align: center; Image { src: icSpark; size: 14; tint: accent }; Text { text: "заложить нашу инфраструктуру"; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: notes = seed + filter(notes, n => count(seed, s => s.id == n.id) == 0) }
+          Text { text: "Пусто. Собери инфраструктуру за 5 шагов — или положи демо-базу."; style: small; color: muted }
+          Box { padding: [10, 12]; background: #F45113; radius: 10; Row { gap: 6; align: center; Image { src: gem; height: 18 }; Text { text: "подключить инфраструктуру"; font: mono; fontSize: 12; bold: true; color: #181615 } }; onTap: { wiz = 1; view = "wiz" } }
+          Box { padding: [6, 8]; background: alpha(#F45113, 0.12); border: 1; borderColor: alpha(#F45113, 0.5); radius: 8; Row { gap: 5; align: center; Image { src: icSpark; size: 14; tint: accent }; Text { text: "демо-база (23 заметки)"; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: notes = seed + filter(notes, n => count(seed, s => s.id == n.id) == 0) }
         }
       }
       Spacer { height: screenInset }
@@ -662,6 +778,7 @@ app "ODDsidIan" {
       }
       Text { text: "меню"; style: small; color: muted }
       Row { gap: 9; align: center; padding: [7, 4]; Image { src: icNote; size: 16; tint: accent }; Text { text: "заметки — ${count(notes)}"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "list"; side = false } }
+      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icSpark; size: 16; tint: accent }; Text { text: "подключить инфраструктуру"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "wiz"; wiz = 1; side = false } }
       Row { gap: 9; align: center; padding: [7, 4]; Image { src: icGraph; size: 16; tint: accent }; Text { text: "граф — ${count(laid)} узлов, ${count(edgesV)} связей"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "graph"; side = false } }
       Row { gap: 9; align: center; padding: [7, 4]; Image { src: icFolder; size: 16; tint: accent }; Text { text: "файлы базы — ${count(mdAll)}"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "md"; side = false } }
       Row { gap: 9; align: center; padding: [7, 4]; Image { src: icCal; size: 16; tint: accent }; Text { text: "сегодня"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: {

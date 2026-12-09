@@ -27,13 +27,13 @@ a notes vault where every note is a node — and shared tags, name mentions and
 
 ## 📸 Everything it shows you
 
-| Graph · living map | Focus · particles on strong links | Notes |
+| Graph · living map | Focus · particles on strong links | Vault files by category |
 |---|---|---|
-| <img src="media/graph.png" width="258"/> | <img src="media/focus.png" width="258"/> | <img src="media/notes.png" width="258"/> |
+| <img src="media/graph.png" width="240"/> | <img src="media/focus.png" width="240"/> | <img src="media/files.png" width="240"/> |
 
-| Editor · `[[wiki links]]` | Vault files by category | Right sidebar |
+| Editor · `[[wiki links]]` | Connect wizard | Right sidebar |
 |---|---|---|
-| <img src="media/editor.png" width="258"/> | <img src="media/files.png" width="258"/> | <img src="media/sidebar.png" width="258"/> |
+| <img src="media/editor.png" width="240"/> | <img src="media/wizard.png" width="240"/> | <img src="media/sidebar.png" width="240"/> |
 
 ## ✨ Features
 
@@ -54,6 +54,8 @@ a notes vault where every note is a node — and shared tags, name mentions and
 **The vault**
 - 🔗 **Links grow themselves**: shared tags, a title mentioned in another
   note's body, and `[[wiki links]]` with tap-to-create.
+- 🧭 **Connect wizard** — five guided steps (main machine, second machine,
+  storage, helpers, journal) build a starter graph and open it centered.
 - 🌱 Fresh notes glow green for 7 days.
 - 🗂 **Files view** — every `.md` of the vault grouped by category (root,
   tasks, knowledge, agent memory, projects) with a hint of what each file
@@ -108,6 +110,12 @@ demonstrates itself. Nothing in this repository points at real infrastructure.
 
 Design studio & development — **[cyclonev2.com](https://cyclonev2.com)**
 (ODDFrame identity, black paper + orange).
+
+## 🎨 Forking
+
+Code is MIT — fork freely. The **ODDFrame visual identity** (black paper,
+orange crystal, Days One) is the brand: keep it in your forks, and if you want
+a re-skin — ask us first.
 
 ## 📄 License
 

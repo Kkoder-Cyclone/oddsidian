@@ -27,13 +27,13 @@
 
 ## 📸 一览
 
-| 图谱 · 活地图 | 聚焦 · 强连接粒子流 | 笔记列表 |
+| 图谱 · 活地图 | 聚焦 · 强连接粒子流 | 分类文件库 |
 |---|---|---|
-| <img src="media/graph.png" width="258"/> | <img src="media/focus.png" width="258"/> | <img src="media/notes.png" width="258"/> |
+| <img src="media/graph.png" width="240"/> | <img src="media/focus.png" width="240"/> | <img src="media/files.png" width="240"/> |
 
-| 编辑器 · `[[维基链接]]` | 分类文件库 | 右侧边栏 |
+| 编辑器 · `[[维基链接]]` | 连接向导 | 右侧边栏 |
 |---|---|---|
-| <img src="media/editor.png" width="258"/> | <img src="media/files.png" width="258"/> | <img src="media/sidebar.png" width="258"/> |
+| <img src="media/editor.png" width="240"/> | <img src="media/wizard.png" width="240"/> | <img src="media/sidebar.png" width="240"/> |
 
 ## ✨ 功能
 
@@ -54,6 +54,8 @@
 **笔记库**
 - 🔗 **连接自动生长**：共享标签、正文中提到的其他笔记标题、
   点击即创建的 `[[维基链接]]`。
+- 🧭 **连接向导** —— 五个引导步骤（主机、第二台机器、存储、助手、日志）
+  生成起步图谱并居中打开。
 - 🌱 新笔记七天内泛绿光。
 - 🗂 **文件视图** —— 库中所有 `.md` 按类别分组（根目录、任务、知识、
   智能体记忆、项目），每个文件带说明；点击即在编辑器打开。
@@ -103,6 +105,11 @@ ODDsidIan 为一台 **运行编程智能体** 的手机而生。笔记库是它�
 
 设计工作室与开发 —— **[cyclonev2.com](https://cyclonev2.com)**
 （ODDFrame 视觉识别：黑纸 + 橙色）。
+
+## 🎨 分支
+
+代码为 MIT，随意分支。**ODDFrame 视觉识别**（黑纸、橙色水晶、Days One）
+属于品牌：分支请保留原设计，换肤请先询问。
 
 ## 📄 许可
 
