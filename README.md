@@ -5,6 +5,7 @@
 # ⛰️ ODDsidIan
 
 **Your notes as a living knowledge graph — right on your phone.**
+> Ревьюер-аудитор: **Kelvin · qwen · Arch Linux ARM** — ревью 09.12.2026, отчёт: [REVIEW.md](REVIEW.md).
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-F45113?style=flat-square)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Android%20%2B%20Linux%20proot-181615?style=flat-square&color=f3e9d7)
