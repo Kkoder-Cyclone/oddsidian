@@ -85,20 +85,27 @@ the editor, or let your agent edit the same paths. Our own fleet runs this loop
 after every review; the graph at the top of this README is what such a vault
 looks like after a week of agent work.
 
-## 📦 Install
+## 📦 Install — the full stack, out of the box
 
-You need [Omalauncher](https://github.com/SimonSchubert/omalauncher) with the
-Linux side enabled.
-
-1. Copy the app into the widgets folder:
+1. **Omalauncher** (the launcher everything runs in):
+   [Google Play](https://play.google.com/store/apps/details?id=dev.omalauncher) ·
+   [APKPure](https://apkpure.com/omalauncher/dev.omalauncher)
+2. In Omalauncher: **Settings → Linux** — enable the proot Arch side (a few minutes).
+3. Drop the app into the widgets folder:
    ```sh
    cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/
    ```
-2. It appears in the drawer instantly.
-3. On first run press **база** ("vault") — 23 demo notes of a fictional
-   infra/agents setup will lay down and link themselves. Delete them and
-   write your own.
+4. First run: press **база** ("vault") — 23 demo notes of a fictional infra setup
+   lay down and link themselves. Delete them and write your own.
+5. **Agents, auth out of the box** — pick a client in the launcher's bar, log in
+   once, and the vault becomes its shared memory. Recommended clients:
+   `Claude Code` · `OpenAI Codex` · `OpenCode` · `Qwen Code` · `Oh My Pi` · `Hermes`
+   (about 15 more ship in the drawer).
+6. **UI out of the box**: English, Русский, 中文 — follows the phone language,
+   switchable anytime in the sidebar (EN · RU · 中).
 
+The whole loop — launcher from the store, the graph app, agents with one-time
+auth — lands on your phone in about ten minutes.
 ## 🧪 The demo data
 
 Every name in the screenshots — `Сервер: core-ru`, `Сервер: edge-us`,

@@ -2,16 +2,15 @@ app "ODDsidIan" {
   meta { owl: 29; description: "ODDsidIan — notes as a living knowledge graph: shared tags, mentions and [[wiki links]] pull thoughts together. Onboarding wizard connects your infrastructure in 5 steps. EN / RU / 中文."; version: "1.6"; license: "MIT"; category: "productivity" }
   title: view == "edit" && open != null ? open.title : view == "graph" ? T.graph : view == "md" ? T.files : T.notes
   icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-    <rect width="256" height="256" rx="56" fill="#1A1B26"/>
-    <g transform="translate(128,128) scale(0.88) translate(-128,-128)"><path d="M128 30 L204 62 L220 148 L152 226 L72 212 L36 122 L72 50 Z" fill="#4C1D95"/>
-    <path d="M128 30 L204 62 L128 108 Z" fill="#C4B5FD"/>
-    <path d="M128 30 L128 108 L72 50 Z" fill="#A78BFA"/>
-    <path d="M72 50 L128 108 L36 122 Z" fill="#7C3AED"/>
-    <path d="M204 62 L220 148 L128 108 Z" fill="#8B5CF6"/>
-    <path d="M128 108 L220 148 L152 226 Z" fill="#6D28D9"/>
-    <path d="M36 122 L128 108 L152 226 L72 212 Z" fill="#5B21B6"/>
-    <path d="M128 44 L184 66 L128 96 Z" fill="#EDE9FE" fill-opacity="0.35"/>
-    <path d="M128 108 L152 226 L128 218 L104 150 Z" fill="#312E81" fill-opacity="0.25"/></g>
+    <rect width="256" height="256" rx="56" fill="#181615"/>
+    <rect x="14" y="14" width="228" height="228" rx="44" fill="none" stroke="#F45113" stroke-width="6"/>
+    <polygon points="105,35 208,121 183,262 45,262 24,121" fill="#F45113"/>
+    <polygon points="105,35 24,121 208,121" fill="#FF8A52"/>
+    <polygon points="105,35 87,121 45,262 24,121" fill="#C93C0E"/>
+    <polygon points="105,35 134,121 183,262 208,121" fill="#E8480F"/>
+    <polygon points="87,121 134,121 105,262" fill="#FF6A33"/>
+    <polygon points="105,35 87,121 134,121" fill="#FFE1CE"/>
+    <path d="M206 42l4.5 11.5L222 58l-11.5 4.5L206 74l-4.5-11.5L190 58l11.5-4.5z" fill="#f7efe1" fill-opacity="0.9"/>
   </svg>"""
   back: view != "list" || side
   onBack: { if side { side = false } else { view = "list"; editId = "" } }
