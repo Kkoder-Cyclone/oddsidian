@@ -1,6 +1,6 @@
 app "ODDsidIan" {
-  meta { owl: 29; description: "ODDsidIan — notes as a living knowledge graph: shared tags, mentions and [[wiki links]] pull thoughts together. Onboarding wizard connects your infrastructure in 5 steps."; version: "1.3"; license: "MIT"; category: "productivity" }
-  title: view == "edit" && open != null ? open.title : view == "graph" ? "граф" : view == "md" ? "файлы базы" : "заметки"
+  meta { owl: 29; description: "ODDsidIan — notes as a living knowledge graph: shared tags, mentions and [[wiki links]] pull thoughts together. Onboarding wizard connects your infrastructure in 5 steps. EN / RU / 中文."; version: "1.3"; license: "MIT"; category: "productivity" }
+  title: view == "edit" && open != null ? open.title : view == "graph" ? str.graph : view == "md" ? str.files : str.notes
   icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
     <rect width="256" height="256" rx="56" fill="#1A1B26"/>
     <g transform="translate(128,128) scale(0.88) translate(-128,-128)"><path d="M128 30 L204 62 L220 148 L152 226 L72 212 L36 122 L72 50 Z" fill="#4C1D95"/>
@@ -46,6 +46,326 @@ app "ODDsidIan" {
   asset icRadio = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIgMmExMCAxMCAwIDEgMCAwIDIwIDEwIDEwIDAgMCAwIDAtMjB6bTAgMThhOCA4IDAgMSAxIDAtMTYgOCA4IDAgMCAxIDAgMTZ6Ii8+PC9zdmc+"
   asset gem = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDIuMkwyMC42IDguNEwxNy4yIDIxLjRINi44TDMuNCA4LjRaIiBmaWxsPSIjRjQ1MTEzIi8+PHBhdGggZD0iTTEyIDIuMkwzLjQgOC40SDIwLjZaIiBmaWxsPSIjRkY4QTUyIi8+PHBhdGggZD0iTTEyIDIuMkw4LjggOC40TDYuOCAyMS40TDMuNCA4LjRaIiBmaWxsPSIjQzkzQzBFIi8+PHBhdGggZD0iTTEyIDIuMkwxNS4yIDguNEwxNy4yIDIxLjRMMjAuNiA4LjRaIiBmaWxsPSIjRTg0ODBGIi8+PHBhdGggZD0iTTguOCA4LjRIMTUuMkwxMiAyMS40WiIgZmlsbD0iI0ZGNkEzMyIvPjxwYXRoIGQ9Ik0xMiAyLjJMOC44IDguNEgxNS4yWiIgZmlsbD0iI0ZGRTFDRSIgZmlsbC1vcGFjaXR5PSIwLjUiLz48L3N2Zz4="
 
+  strings {
+    en {
+      graph: "Graph"
+      files: "Files"
+      notes: "Notes"
+      menu: "menu"
+      searchGraph: "Search the graph — name, text, tag…"
+      searchFiles: "Search: name, path, hint…"
+      search: "Search…"
+      emptyHint: "Empty. Build your infrastructure in 5 steps — or drop the demo vault."
+      connect: "connect infrastructure"
+      demoVault: "demo vault (23 notes)"
+      tileNote: "note"
+      tileGraph: "graph"
+      tileVault: "vault"
+      tileFiles: "files"
+      today: "today"
+      newNote: "new note"
+      untitled: "untitled"
+      notesWith: (n) => "${n} notes"
+      graphWith: (n, m) => "graph — ${n} nodes, ${m} links"
+      filesWith: (n) => "vault files — ${n}"
+      searchHint: "search — the box at the bottom of Notes"
+      tags: "tags"
+      areas: "graph areas"
+      fit: "fit"
+      reset: "reset"
+      allLinks: "all links"
+      mainLinks: "main links"
+      arrange: "arrange"
+      restore: "restore"
+      graphHint: (n, e) => "${n} notes · ${e} links · tap — node · long press — why linked"
+      moreGraph: (n) => "and ${n} more — on the graph"
+      why: "WHY LINKED: "
+      lonely: "a lonely node — no links"
+      moreWhy: (n) => "and ${n} more"
+      mention: "mentioned in text"
+      common: "shared tags: "
+      toAgent: "to agent"
+      toTerm: "terminal"
+      stop: "stop"
+      dictate: "dictate what to change"
+      dictateWhy: "dictation — about this node"
+      listening: "listening… pause anytime"
+      links: (n) => "LINKS (${n}) — tap to dive in:"
+      wikiHead: "WIKI LINKS [[...]] — tap to open, none — create:"
+      wikiNew: "＋ "
+      linksAuto: "links grow themselves: shared tags and mentions of other titles in text; [[wiki links]] — wiki"
+      delete: "delete"
+      toList: "to list"
+      phTitle: "title"
+      phTags: "tags, comma separated: server, project, person"
+      phBody: "note text…"
+      mdCount: (a, b) => "${a} of ${b} files · tap to open in the editor"
+      hRoot: (n) => "VAULT ROOT — CONTEXT (${n})"
+      hTasks: (n) => "TASKS (${n})"
+      hKnow: (n) => "KNOWLEDGE — BY TOPIC (${n})"
+      hMem: (n) => "AGENT MEMORY — LESSONS & RULES (${n})"
+      hProj: (n) => "PROJECTS & REPOS (${n})"
+      mdEmpty: "scanner still counting, or Linux is asleep — tap the refresh"
+      noHint: "no hint — look inside"
+      size: (b) => b > 1024 ? "${round(b / 1024)} KB" : "${b} B"
+      edited: (t) => "edited " + t
+      wizStep: (n) => "CONNECTION · STEP ${n} OF 5"
+      wizReady: "READY TO BUILD"
+      back: "← back"
+      next: "NEXT →"
+      wizBuild: "⛰ BUILD THE GRAPH"
+      wizQ1: "The main machine — what do we call it?"
+      wizH1: "The center of your map: a server, a PC, or the phone itself."
+      wizExCore: "e.g. core"
+      wizQ2: "A second machine?"
+      wizH2: "An edge server, a home PC, a VPS — any second point."
+      wizOne: "just one"
+      wizTwo: "there is one more"
+      wizExEdge: "e.g. edge"
+      wizQ3: "Where does knowledge live?"
+      wizH3: "One choice — you can add more later."
+      wizRag: "RAG on the server"
+      wizMd: "Markdown files"
+      wizLater: "later"
+      wizQ4: "Who helps?"
+      wizPhone: "agents on the phone"
+      wizBots: "external bots"
+      wizSolo: "solo for now"
+      wizQ5: "A work journal?"
+      wizJourOn: "turn on the journal"
+      wizJourOff: "no journal"
+      wizH5: "Next I assemble the graph from your answers — and show it whole."
+      areaInfra: "Area: infrastructure"
+      areaInfraB: "My world: machines, storage, helpers."
+      srv: "Server: "
+      srvMain: (h, st) => "Main machine. Linked: " + st + ", agents."
+      edgeB: (h) => "Second point. Linked: Server: " + h + "."
+      storeRag: "RAG vault"
+      storeMd: "MD storage"
+      storeLater: "storage"
+      storeRagB: (h) => "Facts in, facts out on Server: " + h + ". Rule: a fact plus its source."
+      storeMdB: "Markdown files next to notes and code."
+      storeLaterB: "Storage will be chosen later."
+      agPhone: "agents on the phone"
+      agBots: "external bots"
+      agSolo: "solo operator"
+      agentsB: (st) => "Helpers on top of " + st + "."
+      journal: "work journal"
+      journalB: (h) => "Write before and after any work on Server: " + h + "."
+    }
+    ru {
+      graph: "граф"
+      files: "файлы базы"
+      notes: "заметки"
+      menu: "меню"
+      searchGraph: "поиск по графу — имя, текст, тег…"
+      searchFiles: "поиск: имя, путь, пояснение…"
+      search: "поиск…"
+      emptyHint: "Пусто. Собери инфраструктуру за 5 шагов — или положи демо-базу."
+      connect: "подключить инфраструктуру"
+      demoVault: "демо-база (23 заметки)"
+      tileNote: "заметка"
+      tileGraph: "граф"
+      tileVault: "база"
+      tileFiles: "файлы"
+      today: "сегодня"
+      newNote: "новая заметка"
+      untitled: "без названия"
+      notesWith: (n) => "заметки — ${n}"
+      graphWith: (n, m) => "граф — ${n} узлов, ${m} связей"
+      filesWith: (n) => "файлы базы — ${n}"
+      searchHint: "поиск — строка внизу «заметок»"
+      tags: "теги"
+      areas: "области графа"
+      fit: "вписать"
+      reset: "сброс"
+      allLinks: "все связи"
+      mainLinks: "главные"
+      arrange: "разложить"
+      restore: "восстановить"
+      graphHint: (n, e) => "${n} заметок · ${e} связей · тап — узел · долгий тап — почему связано"
+      moreGraph: (n) => "и ещё ${n} — они на графе"
+      why: "ПОЧЕМУ СВЯЗАНО: "
+      lonely: "уединённый узел — связей нет"
+      moreWhy: (n) => "и ещё ${n}"
+      mention: "упоминание в тексте"
+      common: "общие теги: "
+      toAgent: "агенту"
+      toTerm: "терминал"
+      stop: "стоп"
+      dictate: "надиктуй, что изменить"
+      dictateWhy: "диктовка — про этот узел"
+      listening: "слушаю… паузы можно"
+      links: (n) => "СВЯЗИ (${n}) — тап, чтобы провалиться:"
+      wikiHead: "ВИКИ-ССЫЛКИ [[...]] — тап открыть, нет такой — создать:"
+      wikiNew: "＋ "
+      linksAuto: "связи сами: общие теги и упоминания чужих названий в тексте; [[вики-ссылки]] — вики"
+      delete: "удалить"
+      toList: "к списку"
+      phTitle: "название"
+      phTags: "теги через запятую: сервер, проект, человек"
+      phBody: "текст заметки…"
+      mdCount: (a, b) => "${a} из ${b} файлов · тап — открыть в редакторе"
+      hRoot: (n) => "КОРЕНЬ /ROOT — КОНТЕКСТ АГЕНТОВ (${n})"
+      hTasks: (n) => "ЗАДАЧИ (${n})"
+      hKnow: (n) => "KNOWLEDGE — ЗНАНИЯ ПО ТЕМАМ (${n})"
+      hMem: (n) => "ПАМЯТЬ CLAUDE — УРОКИ И ПРАВИЛА (${n})"
+      hProj: (n) => "ПРОЕКТЫ И РЕПО (${n})"
+      mdEmpty: "сканер ещё считает или Linux не отвечает — нажми обновление"
+      noHint: "пояснения нет — загляни внутрь"
+      size: (b) => b > 1024 ? "${round(b / 1024)} КБ" : "${b} Б"
+      edited: (t) => "правка " + t
+      wizStep: (n) => "ПОДКЛЮЧЕНИЕ · ШАГ ${n} ИЗ 5"
+      wizReady: "ГОТОВО К СБОРКЕ"
+      back: "← назад"
+      next: "ДАЛЕЕ →"
+      wizBuild: "⛰ СОБРАТЬ ГРАФ"
+      wizQ1: "Главная машина — как зовём?"
+      wizH1: "Центр твоей карты: сервер, ПК или сам телефон."
+      wizExCore: "например, core"
+      wizQ2: "Вторая машина есть?"
+      wizH2: "Пограничный сервер, домашний ПК, VPS — любая вторая точка."
+      wizOne: "Только одна"
+      wizTwo: "Есть вторая"
+      wizExEdge: "например, edge"
+      wizQ3: "Где живут знания?"
+      wizH3: "Один выбор — потом добавишь ещё."
+      wizRag: "RAG на сервере"
+      wizMd: "Markdown-файлы"
+      wizLater: "Позже"
+      wizQ4: "Кто помогает?"
+      wizPhone: "Агенты на телефоне"
+      wizBots: "Внешние боты"
+      wizSolo: "Пока сам"
+      wizQ5: "Журнал работ?"
+      wizJourOn: "Включить борт-журнал"
+      wizJourOff: "Без журнала"
+      wizH5: "Дальше соберу граф из ответов — и покажу целиком."
+      areaInfra: "Область: инфраструктура"
+      areaInfraB: "Мой мир: машины, хранилище, помощники."
+      srv: "Сервер: "
+      srvMain: (h, st) => "Главная машина. Связан: " + st + ", Агенты."
+      edgeB: (h) => "Вторая точка. Связан: Сервер: " + h + "."
+      storeRag: "RAG-хранилище"
+      storeMd: "Хранилище MD"
+      storeLater: "Хранилище"
+      storeRagB: (h) => "Поиск и добавление фактов на Сервер: " + h + ". Правило: факт плюс источник."
+      storeMdB: "Markdown-файлы рядом с заметками и кодом."
+      storeLaterB: "Хранилище выберу позже."
+      agPhone: "Агенты на телефоне"
+      agBots: "Внешние боты"
+      agSolo: "Один оператор"
+      agentsB: (st) => "Помощники работают поверх " + st + "."
+      journal: "Борт-журнал"
+      journalB: (h) => "Запись до и после работ на Сервер: " + h + "."
+    }
+    zh {
+      graph: "图谱"
+      files: "文件库"
+      notes: "笔记"
+      menu: "菜单"
+      searchGraph: "搜索图谱——名称、正文、标签…"
+      searchFiles: "搜索：文件名、路径、说明…"
+      search: "搜索…"
+      emptyHint: "空空如也。五步搭建基础设施——或放入演示库。"
+      connect: "连接基础设施"
+      demoVault: "演示库（23 条笔记）"
+      tileNote: "笔记"
+      tileGraph: "图谱"
+      tileVault: "数据库"
+      tileFiles: "文件"
+      today: "今天"
+      newNote: "新笔记"
+      untitled: "无标题"
+      notesWith: (n) => "${n} 条笔记"
+      graphWith: (n, m) => "图谱——${n} 节点，${m} 连接"
+      filesWith: (n) => "文件库——${n}"
+      searchHint: "搜索——「笔记」页底部的输入框"
+      tags: "标签"
+      areas: "图谱领域"
+      fit: "适配"
+      reset: "重置"
+      allLinks: "全部连接"
+      mainLinks: "主要连接"
+      arrange: "自动排布"
+      restore: "恢复"
+      graphHint: (n, e) => "${n} 条笔记 · ${e} 连接 · 点按——节点 · 长按——为何相连"
+      moreGraph: (n) => "还有 ${n} 个——都在图上"
+      why: "为何相连："
+      lonely: "孤立节点——没有连接"
+      moreWhy: (n) => "还有 ${n} 条"
+      mention: "正文提及"
+      common: "共享标签："
+      toAgent: "交给智能体"
+      toTerm: "终端"
+      stop: "停止"
+      dictate: "说出要修改的内容"
+      dictateWhy: "语音输入——关于此节点"
+      listening: "正在听……可随时停顿"
+      links: (n) => "连接（${n}）——点按进入："
+      wikiHead: "维基链接 [[...]]——点按打开，没有则创建："
+      wikiNew: "＋ "
+      linksAuto: "连接自动生长：共享标签、正文中的标题提及；[[维基链接]]——维基"
+      delete: "删除"
+      toList: "返回列表"
+      phTitle: "标题"
+      phTags: "标签，逗号分隔：服务器、项目、人员"
+      phBody: "正文……"
+      mdCount: (a, b) => "${a} / ${b} 个文件 · 点按在编辑器打开"
+      hRoot: (n) => "库根目录——上下文（${n}）"
+      hTasks: (n) => "任务（${n}）"
+      hKnow: (n) => "知识——按主题（${n}）"
+      hMem: (n) => "智能体记忆——经验与规则（${n}）"
+      hProj: (n) => "项目与仓库（${n}）"
+      mdEmpty: "扫描进行中或 Linux 未响应——点刷新"
+      noHint: "无说明——请查看内容"
+      size: (b) => b > 1024 ? "${round(b / 1024)} KB" : "${b} B"
+      edited: (t) => "编辑于 " + t
+      wizStep: (n) => "连接 · 第 ${n} 步，共 5 步"
+      wizReady: "准备就绪"
+      back: "← 上一步"
+      next: "下一步 →"
+      wizBuild: "⛰ 生成图谱"
+      wizQ1: "主机——叫什么名字？"
+      wizH1: "地图的中心：服务器、电脑或手机本身。"
+      wizExCore: "例如 core"
+      wizQ2: "有第二台机器吗？"
+      wizH2: "边缘服务器、家用电脑、VPS——任何第二个节点。"
+      wizOne: "只有一台"
+      wizTwo: "还有一台"
+      wizExEdge: "例如 edge"
+      wizQ3: "知识存放在哪里？"
+      wizH3: "先选一个——以后可以再加。"
+      wizRag: "服务器上的 RAG"
+      wizMd: "Markdown 文件"
+      wizLater: "以后再说"
+      wizQ4: "谁来帮忙？"
+      wizPhone: "手机上的智能体"
+      wizBots: "外部机器人"
+      wizSolo: "暂时单干"
+      wizQ5: "工作日志？"
+      wizJourOn: "开启工作日志"
+      wizJourOff: "不用日志"
+      wizH5: "接下来根据回答生成图谱——并完整展示。"
+      areaInfra: "领域：基础设施"
+      areaInfraB: "我的世界：机器、存储、助手。"
+      srv: "服务器："
+      srvMain: (h, st) => "主机。连接：" + st + "、智能体。"
+      edgeB: (h) => "第二节点。连接：服务器：" + h + "。"
+      storeRag: "RAG 存储"
+      storeMd: "MD 存储"
+      storeLater: "存储"
+      storeRagB: (h) => "在服务器：" + h + " 上检索与写入事实。规则：事实加来源。"
+      storeMdB: "与笔记和代码放在一起的 Markdown 文件。"
+      storeLaterB: "稍后选择存储。"
+      agPhone: "手机智能体"
+      agBots: "外部机器人"
+      agSolo: "单人操作"
+      agentsB: (st) => "助手运行于 " + st + " 之上。"
+      journal: "工作日志"
+      journalB: (h) => "在服务器：" + h + " 上任何操作前后都要记录。"
+    }
+  }
   state notes = [] persist
   state view = "list"
   state editId = ""
@@ -151,7 +471,7 @@ app "ODDsidIan" {
     { p: "/home/user/projects/website.md", d: "Сайт студии: разделы и публикация." }
   ]
   let mdAll = sortBy(mds ?? [], m => lower(m.p))
-  let mdRows = map(mdAll, m => { p: m.p, n: last(split(m.p, "/")), h: m.h, s: m.s, t: m.t, d: find(mdDesc, x => x.p == m.p) != null ? find(mdDesc, x => x.p == m.p).d : (m.h == "" ? "пояснения нет — загляни внутрь" : m.h) })
+  let mdRows = map(mdAll, m => { p: m.p, n: last(split(m.p, "/")), h: m.h, s: m.s, t: m.t, d: find(mdDesc, x => x.p == m.p) != null ? find(mdDesc, x => x.p == m.p).d : (m.h == "" ? str.noHint : m.h) })
   let mdHit = filter(mdRows, m => mdq == "" || contains(lower(m.p + " " + m.d), lower(mdq)))
   let mdRoot = filter(mdHit, m => !contains(m.p, "/KNOWLEDGE/") && !contains(m.p, "/memory/") && !contains(m.p, "/tasks/") && !contains(m.p, "/projects/") && !contains(m.p, "/repos/"))
   let mdTasks = filter(mdHit, m => contains(m.p, "/tasks/"))
@@ -170,10 +490,10 @@ app "ODDsidIan" {
       Row {
         gap: 6
         Text { text: m.n; weight: 1; maxLines: 1; font: mono; fontSize: 13; bold: true; color: #f7efe1 }
-        Text { text: m.s > 1024 ? "${round(m.s / 1024)} КБ" : "${m.s} Б"; style: small; font: mono; color: muted }
+        Text { text: str.size(m.s); style: small; font: mono; color: muted }
       }
       Text { text: m.d; style: small; maxLines: 2; color: alpha(#e4d5bc, 0.9) }
-      Text { text: m.p + " · правка " + fmtTime(m.t, "dd.MM HH:mm"); style: small; maxLines: 1; font: mono; fontSize: 9; color: alpha(#F45113, 0.7) }
+      Text { text: m.p + " · " + str.edited(fmtTime(m.t, "dd.MM HH:mm")); style: small; maxLines: 1; font: mono; fontSize: 9; color: alpha(#F45113, 0.7) }
     }
   }
 
@@ -220,19 +540,19 @@ app "ODDsidIan" {
     { id: "d-edge", title: "Сервер: edge-us", body: "Пограничный сервер в США: прокси и публичные endpoint-ы. Доступ через Сервер: core-ru.", tags: "инфраструктура, сервер, edge", upd: 1796613600 },
     { id: "d-rag", title: "RAG-хранилище", body: "Поиск по базе знаний: /search и /add на Сервер: core-ru. Правило: добавлять факт плюс источник. Связан: Знания MD.", tags: "инфраструктура, знания", upd: 1796696400 },
     { id: "d-queue", title: "Очередь задач", body: "Задания падают в инбокс, воркер разбирает ежеминутно. Агенты читают при старте. Связан: Агенты, Ритуалы дня.", tags: "инфраструктура, автоматизация", upd: 1796613600 },
-    { id: "d-secrets", title: "Секреты", body: "Ключи и токены: файлы с правами 600, в чат не печатать. На сервере — хранилище рядом с RAG-хранилище. Связан: Движки, Сервер: core-ru.", tags: "инфраструктура, доступы", upd: 1796527200 },
+    { id: "d-secrets", title: "Секреты", body: "Ключи и токены: файлы с правами 600, в чат не печатать. Связан: Движки, Сервер: core-ru.", tags: "инфраструктура, доступы", upd: 1796527200 },
     { id: "d-backups", title: "Бэкапы", body: "Ночной дамп баз на Сервер: core-ru, копия на Сервер: edge-us. Проверка восстановления — раз в месяц.", tags: "инфраструктура, автоматизация", upd: 1796527200 },
-    { id: "d-md", title: "Знания MD", body: "Markdown-карта: /home/user/README.md — контекст, /home/user/KNOWLEDGE — заметки по темам. Список файлов — во вкладке «файлы».", tags: "знания, md", upd: 1796696400 },
-    { id: "d-memory", title: "Память агентов", body: "Авто-память: правила владельца, доступы, уроки. Индекс грузится при старте сессии. Связан: Знания MD, Агенты.", tags: "знания, md, агенты", upd: 1796613600 },
-    { id: "d-skills", title: "Навыки", body: "Навыки и плагины: симлинки в конфигах агентов. Осмотр — в файлах базы. Связан: Агенты, Знания MD.", tags: "знания, агенты", upd: 1796613600 },
-    { id: "d-journal", title: "Борт-журнал", body: "Дневник работ: запись до и после любых действий на серверах. Связан: Ритуалы дня, Сервер: core-ru.", tags: "знания, ритуалы", upd: 1796613600 },
+    { id: "d-md", title: "Знания MD", body: "Markdown-карта: /home/user/README.md — контекст, /home/user/KNOWLEDGE — заметки по темам. Список — во вкладке «файлы».", tags: "знания, md", upd: 1796696400 },
+    { id: "d-memory", title: "Память агентов", body: "Авто-память: правила владельца, доступы, уроки. Связан: Знания MD, Агенты.", tags: "знания, md, агенты", upd: 1796613600 },
+    { id: "d-skills", title: "Навыки", body: "Навыки и плагины: симлинки в конфигах агентов. Связан: Агенты, Знания MD.", tags: "знания, агенты", upd: 1796613600 },
+    { id: "d-journal", title: "Борт-журнал", body: "Дневник работ: запись до и после действий на серверах. Связан: Ритуалы дня, Сервер: core-ru.", tags: "знания, ритуалы", upd: 1796613600 },
     { id: "d-launcher", title: "Проект: лаунчер", body: "Свой лаунчер телефона: сборка APK, темы, виджеты owl. Связан: GitHub, Дизайн-система, Проект: адаптер.", tags: "разработка, проект", upd: 1796696400 },
-    { id: "d-adapter", title: "Проект: адаптер", body: "Авто-диагностика: свой адаптер от платы, CAN и K-line, открытые прошивки. Связан: Проект: лаунчер, GitHub.", tags: "разработка, проект, железо", upd: 1796527200 },
+    { id: "d-adapter", title: "Проект: адаптер", body: "Авто-диагностика: свой адаптер от платы, CAN и K-line. Связан: Проект: лаунчер, GitHub.", tags: "разработка, проект, железо", upd: 1796527200 },
     { id: "d-design", title: "Дизайн-система", body: "Токены: бумага, чернила, песок, акцент. Шрифты: Days One плюс Rubik. Связан: Тема, Проект: лаунчер.", tags: "разработка, дизайн", upd: 1796696400 },
     { id: "d-theme", title: "Тема", body: "Тема лаунчера из токенов Дизайн-система: тёмная бумага, каёмка, оранжевый акцент.", tags: "разработка, дизайн", upd: 1796613600 },
-    { id: "d-github", title: "GitHub", body: "Хаб репозиториев: код, брендбук, промо. Пуш — по согласованию. Связан: Проект: лаунчер, Проект: адаптер.", tags: "разработка, инфраструктура", upd: 1796696400 },
-    { id: "d-agents", title: "Агенты", body: "Ставятся через менеджер версий, шимы на PATH. Каждый знает: кто он, кому служит, чем полезен. Связан: Движки, Память агентов, Навыки.", tags: "агенты", upd: 1796696400 },
-    { id: "d-engines", title: "Движки", body: "Провайдеры моделей: ключи в Секреты, базовая модель и тяжёлая на сложные работы. Связан: Агенты, Секреты.", tags: "агенты, доступы", upd: 1796613600 },
+    { id: "d-github", title: "GitHub", body: "Хаб репозиториев: код, брендбук, промо. Связан: Проект: лаунчер, Проект: адаптер.", tags: "разработка, инфраструктура", upd: 1796696400 },
+    { id: "d-agents", title: "Агенты", body: "Ставятся через менеджер версий, шимы на PATH. Связан: Движки, Память агентов, Навыки.", tags: "агенты", upd: 1796696400 },
+    { id: "d-engines", title: "Движки", body: "Провайдеры моделей: ключи в Секреты. Связан: Агенты, Секреты.", tags: "агенты, доступы", upd: 1796613600 },
     { id: "d-rituals", title: "Ритуалы дня", body: "Утро — инбокс и журнал, день — задачи, вечер — бэкапы и отчёт. Связан: Борт-журнал, Очередь задач.", tags: "ритуалы, агенты", upd: 1796527200 },
     { id: "d-ideas", title: "Идеи", body: "Пятничный список: что автоматизировать, что купить, что написать. Связан: Проект: лаунчер.", tags: "идеи", upd: 1796613600 }
   ]
@@ -292,7 +612,7 @@ app "ODDsidIan" {
         Spacer { weight: 1 }
         Image { src: obh; height: 34; visible: W >= 352 }
       }
-      Input { text: gq; placeholder: "поиск по графу — имя, текст, тег…"; fontSize: 12; font: mono; clear: true; underline: false; color: #f7efe1; onChange: gq = value }
+      Input { text: gq; placeholder: str.searchGraph; fontSize: 12; font: mono; clear: true; underline: false; color: #f7efe1; onChange: gq = value }
       if count(gqRes) > 0 && focusId == "" {
         Column {
           gap: 3
@@ -459,22 +779,22 @@ app "ODDsidIan" {
             gap: 4
             Row {
               gap: 8
-              Text { text: "ПОЧЕМУ СВЯЗАНО: " + (find(laid, n => n.id == whyId).title ?? "…"); weight: 1; font: mono; fontSize: 12; bold: true; color: #8ab55e }
+              Text { text: str.why + (find(laid, n => n.id == whyId).title ?? "…"); weight: 1; font: mono; fontSize: 12; bold: true; color: #8ab55e }
               Box { onTap: whyId = ""; padding: [5, 8]; background: alpha(#F45113, 0.12); border: 1; borderColor: alpha(#F45113, 0.45); radius: 8; Image { src: icClose; size: 13; tint: accent } }
             }
             for e in take(whyEdges, 4) {
               let oi = laid[e.a].id == whyId ? e.b : e.a
-              Text { text: "→ " + (laid[oi].title ?? "…") + " · " + (e.mt > 0 ? "упоминание в тексте" : "общие теги: " + min(e.w - e.mt, 5)); font: mono; fontSize: 10; color: alpha(#f7efe1, 0.8); maxLines: 1; onTap: { focusId = laid[oi].id; whyId = "" } }
+              Text { text: "→ " + (laid[oi].title ?? "…") + " · " + (e.mt > 0 ? str.mention : str.common + min(e.w - e.mt, 5)); font: mono; fontSize: 10; color: alpha(#f7efe1, 0.8); maxLines: 1; onTap: { focusId = laid[oi].id; whyId = "" } }
             }
-            if count(whyEdges) > 4 { Text { text: "и ещё ${count(whyEdges) - 4}"; font: mono; fontSize: 9; color: muted } }
-            if count(whyEdges) == 0 { Text { text: "уединённый узел — связей нет"; font: mono; fontSize: 10; color: muted } }
+            if count(whyEdges) > 4 { Text { text: str.moreWhy(count(whyEdges) - 4); font: mono; fontSize: 9; color: muted } }
+            if count(whyEdges) == 0 { Text { text: str.lonely; font: mono; fontSize: 10; color: muted } }
           }
         }
         for n, i in laid {
           let show = focusId == "" || n.id == focusId || contains(neigh, n.id)
           let isF = focusId != "" && (n.id == focusId || contains(neigh, n.id))
           if show {
-            Text { text: n.title == "" ? "без названия" : n.title; offset: [tp[i].x - 70, i % 2 == 0 ? tp[i].y - 36 : tp[i].y + 16 + min(8, count(edgesV, e => e.a == i || e.b == i))]; width: 140; align: center; style: small; bold: isF; fontSize: isF ? round(15 * clamp(zoom, 0.6, 1.6)) : round(10 * clamp(zoom, 0.45, 1.4)); color: isF ? "#f7efe1" : focusId == "" ? alpha(#F45113, 0.85) : alpha(#F45113, 0.3) }
+            Text { text: n.title == "" ? str.untitled : n.title; offset: [tp[i].x - 70, i % 2 == 0 ? tp[i].y - 36 : tp[i].y + 16 + min(8, count(edgesV, e => e.a == i || e.b == i))]; width: 140; align: center; style: small; bold: isF; fontSize: isF ? round(15 * clamp(zoom, 0.6, 1.6)) : round(10 * clamp(zoom, 0.45, 1.4)); color: isF ? "#f7efe1" : focusId == "" ? alpha(#F45113, 0.85) : alpha(#F45113, 0.3) }
           }
         }
         if count(laid) == 0 { Text { text: "пока пусто — добавь заметку в списке"; offset: [W / 2 - 120, H / 2]; width: 240; align: center; style: small; color: muted } }
@@ -495,25 +815,25 @@ app "ODDsidIan" {
             for id in take(unique(neigh), 3) {
               Text { text: (find(laid, n => n.id == id).title ?? "…") + "  →"; style: small; onTap: focusId = id }
             }
-            if count(unique(neigh)) > 3 { Text { text: "и ещё ${count(unique(neigh)) - 3} — они на графе"; style: small; color: muted } }
+            if count(unique(neigh)) > 3 { Text { text: str.moreGraph(count(unique(neigh)) - 3); style: small; color: muted } }
           }
         }
       }
       Flow {
         gap: 6
         visible: focusId == "" && whyId == ""
-        Box { padding: [6, 8]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 8; Row { gap: 5; align: center; Image { src: icFit; size: 14; tint: #f7efe1 }; Text { text: "вписать"; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: { panX = fitPX; panY = fitPY; zoom = fitZ; focusId = ""; easeT = 0 } }
+        Box { padding: [6, 8]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 8; Row { gap: 5; align: center; Image { src: icFit; size: 14; tint: #f7efe1 }; Text { text: str.fit; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: { panX = fitPX; panY = fitPY; zoom = fitZ; focusId = ""; easeT = 0 } }
         Box { padding: [6, 8]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 8; Image { src: icZoomOut; size: 15; tint: #f7efe1 }; onTap: zoom = clamp(zoom / 1.7, 0.02, 8) }
         Box { padding: [6, 8]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 8; Image { src: icZoomIn; size: 15; tint: #f7efe1 }; onTap: zoom = clamp(zoom * 1.7, 0.02, 8) }
         Box { width: 56; padding: [7, 4]; background: alpha(#181615, 0.7); border: 1; borderColor: alpha(#F45113, 0.25); radius: 8; Text { text: zoomLbl; font: mono; fontSize: 11; color: accent; align: center } }
-        Box { padding: [6, 8]; background: arranging ? #F45113 : alpha(#F45113, 0.1); border: 1; borderColor: arranging ? #F45113 : alpha(#F45113, 0.4); radius: 8; Row { gap: 5; align: center; Image { src: arranging ? icRefresh : icSpark; size: 14; tint: arranging ? #181615 : accent }; Text { text: arranging ? "восстановить" : "разложить"; font: mono; fontSize: 10; color: arranging ? #181615 : #f7efe1 } }; onTap: { if arranging { sim = prevSim; cool = 0.05; coolN = count(laid); arranging = false } else { prevSim = sim; cool = 1; coolN = count(laid); arranging = true } } }
-        Box { padding: [6, 8]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 8; Row { gap: 5; align: center; Image { src: icLink; size: 14; tint: allE ? "#8ab55e" : #f7efe1 }; Text { text: allE ? "все связи" : "главные"; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: allE = !allE }
-        Box { padding: [6, 8]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 8; Row { gap: 5; align: center; Image { src: icRefresh; size: 14; tint: #f7efe1 }; Text { text: "сброс"; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: { panX = 0; panY = 0; zoom = 1; rot = 0; focusId = ""; sim = []; overrides = []; cool = 1; coolN = count(laid); easeT = 0 } }
+        Box { padding: [6, 8]; background: arranging ? #F45113 : alpha(#F45113, 0.1); border: 1; borderColor: arranging ? #F45113 : alpha(#F45113, 0.4); radius: 8; Row { gap: 5; align: center; Image { src: arranging ? icRefresh : icSpark; size: 14; tint: arranging ? #181615 : accent }; Text { text: arranging ? str.restore : str.arrange; font: mono; fontSize: 10; color: arranging ? #181615 : #f7efe1 } }; onTap: { if arranging { sim = prevSim; cool = 0.05; coolN = count(laid); arranging = false } else { prevSim = sim; cool = 1; coolN = count(laid); arranging = true } } }
+        Box { padding: [6, 8]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 8; Row { gap: 5; align: center; Image { src: icLink; size: 14; tint: allE ? "#8ab55e" : #f7efe1 }; Text { text: allE ? str.allLinks : str.mainLinks; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: allE = !allE }
+        Box { padding: [6, 8]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 8; Row { gap: 5; align: center; Image { src: icRefresh; size: 14; tint: #f7efe1 }; Text { text: str.reset; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: { panX = 0; panY = 0; zoom = 1; rot = 0; focusId = ""; sim = []; overrides = []; cool = 1; coolN = count(laid); easeT = 0 } }
         if focusId != "" {
-          Box { padding: [7, 9]; background: alpha(#8ab55e, 0.12); border: 1; borderColor: alpha(#8ab55e, 0.5); radius: 8; Row { gap: 5; align: center; Image { src: icEdit; size: 14; tint: "#8ab55e" }; Text { text: "заметка"; font: mono; fontSize: 11; color: #8ab55e } }; onTap: { editId = focusId; view = "edit" } }
+          Box { padding: [7, 9]; background: alpha(#8ab55e, 0.12); border: 1; borderColor: alpha(#8ab55e, 0.5); radius: 8; Row { gap: 5; align: center; Image { src: icEdit; size: 14; tint: "#8ab55e" }; Text { text: str.tileNote; font: mono; fontSize: 11; color: #8ab55e } }; onTap: { editId = focusId; view = "edit" } }
         }
       }
-      Text { text: "${count(laid)} заметок · ${count(edgesV)} связей · тап — узел · долгий тап — почему связано"; style: small; color: muted; visible: focusId == "" && whyId == "" }
+      Text { text: str.graphHint(count(laid), count(edgesV)); style: small; color: muted; visible: focusId == "" && whyId == "" }
       Spacer { height: screenInset }
     }
   } else if view == "edit" && open != null {
@@ -521,13 +841,13 @@ app "ODDsidIan" {
       gap: 8
       padding: [12, 0, 12, 0]
       fill: true
-      Input { text: open.title; placeholder: "название"; fontSize: 17; onChange: notes = map(notes, n => n.id == editId ? { id: n.id, title: value, body: n.body, tags: n.tags, upd: now } : n) }
-      Input { text: open.tags; placeholder: "теги через запятую: сервер, проект, человек"; fontSize: 13; onChange: notes = map(notes, n => n.id == editId ? { id: n.id, title: n.title, body: n.body, tags: value, upd: now } : n) }
-      Input { text: open.body; placeholder: "текст заметки…"; lines: 14; onChange: notes = map(notes, n => n.id == editId ? { id: n.id, title: n.title, body: value, tags: n.tags, upd: now } : n) }
+      Input { text: open.title; placeholder: str.phTitle; fontSize: 17; onChange: notes = map(notes, n => n.id == editId ? { id: n.id, title: value, body: n.body, tags: n.tags, upd: now } : n) }
+      Input { text: open.tags; placeholder: str.phTags; fontSize: 13; onChange: notes = map(notes, n => n.id == editId ? { id: n.id, title: n.title, body: n.body, tags: value, upd: now } : n) }
+      Input { text: open.body; placeholder: str.phBody; lines: 14; onChange: notes = map(notes, n => n.id == editId ? { id: n.id, title: n.title, body: value, tags: n.tags, upd: now } : n) }
       if count(editNeigh) > 0 {
         Column {
           gap: 3
-          Text { text: "СВЯЗИ (${count(editNeigh)}) — тап, чтобы провалиться:"; style: small; color: accent }
+          Text { text: str.links(count(editNeigh)); style: small; color: accent }
           for id in editNeigh {
             Text { text: "→ " + (find(laid, n => n.id == id).title ?? "…"); style: small; onTap: editId = id }
           }
@@ -536,11 +856,11 @@ app "ODDsidIan" {
       if count(wlRes) > 0 {
         Column {
           gap: 3
-          Text { text: "ВИКИ-ССЫЛКИ [[...]] — тап открыть, нет такой — создать:"; style: small; color: accent }
+          Text { text: str.wikiHead; style: small; color: accent }
           for w in wlRes {
             Row {
               gap: 8
-              Text { text: (w.note == null ? "＋ " : "→ ") + w.title; style: small; color: w.note == null ? accent : foreground; onTap: {
+              Text { text: (w.note == null ? str.wikiNew : "→ ") + w.title; style: small; color: w.note == null ? accent : foreground; onTap: {
                 if w.note == null {
                   let id = "${now}-${count(notes)}-wl"
                   notes = [{ id: id, title: w.title, body: "", tags: "", upd: now }] + notes
@@ -553,11 +873,11 @@ app "ODDsidIan" {
           }
         }
       }
-      Text { text: "связи сами: общие теги и упоминания чужих названий в тексте; [[вики-ссылки]] — вики"; style: small; color: muted }
+      Text { text: str.linksAuto; style: small; color: muted }
       Flow {
         gap: 6
-        Box { padding: [7, 9]; background: alpha(red, 0.1); border: 1; borderColor: alpha(red, 0.45); radius: 8; Row { gap: 5; align: center; Image { src: icTrash; size: 14; tint: red }; Text { text: "удалить"; font: mono; fontSize: 11; color: red } }; onTap: { notes = filter(notes, n => n.id != editId); editId = ""; view = "list" } }
-        Box { padding: [6, 8]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 8; Row { gap: 5; align: center; Image { src: icList; size: 14; tint: #f7efe1 }; Text { text: "к списку"; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: { view = "list"; editId = "" } }
+        Box { padding: [7, 9]; background: alpha(red, 0.1); border: 1; borderColor: alpha(red, 0.45); radius: 8; Row { gap: 5; align: center; Image { src: icTrash; size: 14; tint: red }; Text { text: str.delete; font: mono; fontSize: 11; color: red } }; onTap: { notes = filter(notes, n => n.id != editId); editId = ""; view = "list" } }
+        Box { padding: [6, 8]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 8; Row { gap: 5; align: center; Image { src: icList; size: 14; tint: #f7efe1 }; Text { text: str.toList; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: { view = "list"; editId = "" } }
       }
       Spacer { height: screenInset }
     }
@@ -577,36 +897,36 @@ app "ODDsidIan" {
       }
       Row {
         gap: 8
-        Input { text: mdq; placeholder: "поиск: имя, путь, пояснение…"; weight: 1; clear: true; font: mono; fontSize: 12; onChange: mdq = value }
+        Input { text: mdq; placeholder: str.searchFiles; weight: 1; clear: true; font: mono; fontSize: 12; onChange: mdq = value }
         Box { onTap: refresh(); padding: [7, 9]; background: alpha(#F45113, 0.12); border: 1; borderColor: alpha(#F45113, 0.45); radius: 8; Image { src: icRefresh; size: 15; tint: accent } }
       }
-      Text { text: "${count(mdHit)} из ${count(mdAll)} файлов · тап — открыть в редакторе"; style: small; color: muted }
+      Text { text: str.mdCount(count(mdHit), count(mdAll)); style: small; color: muted }
       Column {
         gap: 5
         weight: 1
         scroll: true
         if count(mdRoot) > 0 {
-          Text { text: "КОРЕНЬ БАЗЫ — КОНТЕКСТ (${count(mdRoot)})"; style: small; bold: true; color: accent }
+          Text { text: str.hRoot(count(mdRoot)); style: small; bold: true; color: accent }
           for m in mdRoot { MdRow { m: m } }
         }
         if count(mdTasks) > 0 {
-          Text { text: "ЗАДАЧИ (${count(mdTasks)})"; style: small; bold: true; color: accent }
+          Text { text: str.hTasks(count(mdTasks)); style: small; bold: true; color: accent }
           for m in mdTasks { MdRow { m: m } }
         }
         if count(mdKnow) > 0 {
-          Text { text: "KNOWLEDGE — ЗНАНИЯ ПО ТЕМАМ (${count(mdKnow)})"; style: small; bold: true; color: accent }
+          Text { text: str.hKnow(count(mdKnow)); style: small; bold: true; color: accent }
           for m in mdKnow { MdRow { m: m } }
         }
         if count(mdMem) > 0 {
-          Text { text: "ПАМЯТЬ АГЕНТОВ — УРОКИ И ПРАВИЛА (${count(mdMem)})"; style: small; bold: true; color: accent }
+          Text { text: str.hMem(count(mdMem)); style: small; bold: true; color: accent }
           for m in mdMem { MdRow { m: m } }
         }
         if count(mdProj) > 0 {
-          Text { text: "ПРОЕКТЫ И РЕПО (${count(mdProj)})"; style: small; bold: true; color: accent }
+          Text { text: str.hProj(count(mdProj)); style: small; bold: true; color: accent }
           for m in mdProj { MdRow { m: m } }
         }
         if count(mdAll) == 0 {
-          Text { text: "сканер ещё считает или Linux не отвечает — нажми ↻"; style: small; color: muted }
+          Text { text: str.mdEmpty; style: small; color: muted }
         }
       }
       Spacer { height: screenInset }
@@ -620,7 +940,7 @@ app "ODDsidIan" {
         gap: 8
         align: center
         Image { src: gem; height: 24 }
-        Text { text: wiz == 5 ? "ГОТОВО К СБОРКЕ" : "ПОДКЛЮЧЕНИЕ · ШАГ ${wiz} ИЗ 5"; weight: 1; font: mono; fontSize: 13; bold: true; color: accent }
+        Text { text: wiz == 5 ? str.wizReady : str.wizStep(wiz); weight: 1; font: mono; fontSize: 13; bold: true; color: accent }
         Box { onTap: { view = "list"; wiz = 0 }; padding: [5, 8]; background: alpha(#F45113, 0.12); border: 1; borderColor: alpha(#F45113, 0.45); radius: 8; Image { src: icClose; size: 13; tint: accent } }
       }
       Row {
@@ -630,61 +950,61 @@ app "ODDsidIan" {
         }
       }
       if wiz == 1 {
-        Text { text: "Главная машина — как зовём?"; fontSize: 24; color: #f7efe1 }
-        Text { text: "Центр твоей карты: сервер, ПК или сам телефон."; style: small; color: muted }
-        Input { text: wHost; placeholder: "например, core"; fontSize: 16; clear: false; onChange: wHost = value }
+        Text { text: str.wizQ1; fontSize: 24; color: #f7efe1 }
+        Text { text: str.wizH1; style: small; color: muted }
+        Input { text: wHost; placeholder: str.wizExCore; fontSize: 16; clear: false; onChange: wHost = value }
       }
       if wiz == 2 {
-        Text { text: "Вторая машина есть?"; fontSize: 24; color: #f7efe1 }
-        Text { text: "Пограничный сервер, домашний ПК, VPS — любая вторая точка."; style: small; color: muted }
-        Box { onTap: { wEdgeOn = false; wEdge = "" }; padding: [10, 12]; background: !wEdgeOn ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: !wEdgeOn ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: !wEdgeOn ? icCheck : icRadio; size: 18; tint: !wEdgeOn ? accent : muted }; Text { text: "Только одна"; font: mono; fontSize: 13; color: #f7efe1 } } }
-        Box { onTap: wEdgeOn = true; padding: [10, 12]; background: wEdgeOn ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wEdgeOn ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wEdgeOn ? icCheck : icRadio; size: 18; tint: wEdgeOn ? accent : muted }; Text { text: "Есть вторая"; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Text { text: str.wizQ2; fontSize: 24; color: #f7efe1 }
+        Text { text: str.wizH2; style: small; color: muted }
+        Box { onTap: { wEdgeOn = false; wEdge = "" }; padding: [10, 12]; background: !wEdgeOn ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: !wEdgeOn ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: !wEdgeOn ? icCheck : icRadio; size: 18; tint: !wEdgeOn ? accent : muted }; Text { text: str.wizOne; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wEdgeOn = true; padding: [10, 12]; background: wEdgeOn ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wEdgeOn ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wEdgeOn ? icCheck : icRadio; size: 18; tint: wEdgeOn ? accent : muted }; Text { text: str.wizTwo; font: mono; fontSize: 13; color: #f7efe1 } } }
         if wEdgeOn {
-          Input { text: wEdge; placeholder: "например, edge"; fontSize: 16; clear: false; onChange: wEdge = value }
+          Input { text: wEdge; placeholder: str.wizExEdge; fontSize: 16; clear: false; onChange: wEdge = value }
         }
       }
       if wiz == 3 {
-        Text { text: "Где живут знания?"; fontSize: 24; color: #f7efe1 }
-        Text { text: "Один выбор — потом добавишь ещё."; style: small; color: muted }
-        Box { onTap: wStore = "rag"; padding: [10, 12]; background: wStore == "rag" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wStore == "rag" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wStore == "rag" ? icCheck : icRadio; size: 18; tint: wStore == "rag" ? accent : muted }; Text { text: "RAG на сервере"; font: mono; fontSize: 13; color: #f7efe1 } } }
-        Box { onTap: wStore = "md"; padding: [10, 12]; background: wStore == "md" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wStore == "md" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wStore == "md" ? icCheck : icRadio; size: 18; tint: wStore == "md" ? accent : muted }; Text { text: "Markdown-файлы"; font: mono; fontSize: 13; color: #f7efe1 } } }
-        Box { onTap: wStore = "off"; padding: [10, 12]; background: wStore == "off" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wStore == "off" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wStore == "off" ? icCheck : icRadio; size: 18; tint: wStore == "off" ? accent : muted }; Text { text: "Позже"; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Text { text: str.wizQ3; fontSize: 24; color: #f7efe1 }
+        Text { text: str.wizH3; style: small; color: muted }
+        Box { onTap: wStore = "rag"; padding: [10, 12]; background: wStore == "rag" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wStore == "rag" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wStore == "rag" ? icCheck : icRadio; size: 18; tint: wStore == "rag" ? accent : muted }; Text { text: str.wizRag; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wStore = "md"; padding: [10, 12]; background: wStore == "md" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wStore == "md" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wStore == "md" ? icCheck : icRadio; size: 18; tint: wStore == "md" ? accent : muted }; Text { text: str.wizMd; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wStore = "off"; padding: [10, 12]; background: wStore == "off" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wStore == "off" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wStore == "off" ? icCheck : icRadio; size: 18; tint: wStore == "off" ? accent : muted }; Text { text: str.wizLater; font: mono; fontSize: 13; color: #f7efe1 } } }
       }
       if wiz == 4 {
-        Text { text: "Кто помогает?"; fontSize: 24; color: #f7efe1 }
-        Box { onTap: wAgents = "phone"; padding: [10, 12]; background: wAgents == "phone" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wAgents == "phone" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wAgents == "phone" ? icCheck : icRadio; size: 18; tint: wAgents == "phone" ? accent : muted }; Text { text: "Агенты на телефоне"; font: mono; fontSize: 13; color: #f7efe1 } } }
-        Box { onTap: wAgents = "bots"; padding: [10, 12]; background: wAgents == "bots" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wAgents == "bots" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wAgents == "bots" ? icCheck : icRadio; size: 18; tint: wAgents == "bots" ? accent : muted }; Text { text: "Внешние боты"; font: mono; fontSize: 13; color: #f7efe1 } } }
-        Box { onTap: wAgents = "solo"; padding: [10, 12]; background: wAgents == "solo" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wAgents == "solo" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wAgents == "solo" ? icCheck : icRadio; size: 18; tint: wAgents == "solo" ? accent : muted }; Text { text: "Пока сам"; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Text { text: str.wizQ4; fontSize: 24; color: #f7efe1 }
+        Box { onTap: wAgents = "phone"; padding: [10, 12]; background: wAgents == "phone" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wAgents == "phone" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wAgents == "phone" ? icCheck : icRadio; size: 18; tint: wAgents == "phone" ? accent : muted }; Text { text: str.wizPhone; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wAgents = "bots"; padding: [10, 12]; background: wAgents == "bots" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wAgents == "bots" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wAgents == "bots" ? icCheck : icRadio; size: 18; tint: wAgents == "bots" ? accent : muted }; Text { text: str.wizBots; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wAgents = "solo"; padding: [10, 12]; background: wAgents == "solo" ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wAgents == "solo" ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wAgents == "solo" ? icCheck : icRadio; size: 18; tint: wAgents == "solo" ? accent : muted }; Text { text: str.wizSolo; font: mono; fontSize: 13; color: #f7efe1 } } }
       }
       if wiz == 5 {
-        Text { text: "Журнал работ?"; fontSize: 24; color: #f7efe1 }
-        Box { onTap: wJour = true; padding: [10, 12]; background: wJour ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wJour ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wJour ? icCheck : icRadio; size: 18; tint: wJour ? accent : muted }; Text { text: "Включить борт-журнал"; font: mono; fontSize: 13; color: #f7efe1 } } }
-        Box { onTap: wJour = false; padding: [10, 12]; background: !wJour ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: !wJour ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: !wJour ? icCheck : icRadio; size: 18; tint: !wJour ? accent : muted }; Text { text: "Без журнала"; font: mono; fontSize: 13; color: #f7efe1 } } }
-        Text { text: "Дальше соберу граф из ответов — и покажу целиком."; style: small; color: muted }
+        Text { text: str.wizQ5; fontSize: 24; color: #f7efe1 }
+        Box { onTap: wJour = true; padding: [10, 12]; background: wJour ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: wJour ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: wJour ? icCheck : icRadio; size: 18; tint: wJour ? accent : muted }; Text { text: str.wizJourOn; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Box { onTap: wJour = false; padding: [10, 12]; background: !wJour ? alpha(#F45113, 0.18) : alpha(#181615, 0.7); border: 1; borderColor: !wJour ? accent : alpha(#F45113, 0.3); radius: 10; Row { gap: 8; align: center; Image { src: !wJour ? icCheck : icRadio; size: 18; tint: !wJour ? accent : muted }; Text { text: str.wizJourOff; font: mono; fontSize: 13; color: #f7efe1 } } }
+        Text { text: str.wizH5; style: small; color: muted }
       }
       Spacer { weight: 1 }
       Row {
         gap: 8
         if wiz > 1 {
-          Box { onTap: wiz = wiz - 1; padding: [10, 12]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 10; Text { text: "← назад"; font: mono; fontSize: 11; color: #f7efe1 } }
+          Box { onTap: wiz = wiz - 1; padding: [10, 12]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 10; Text { text: str.back; font: mono; fontSize: 11; color: #f7efe1 } }
         }
-        Box { weight: 1; padding: [12, 12]; background: wiz == 5 ? accent : alpha(#F45113, 0.16); border: 1; borderColor: wiz == 5 ? accent : alpha(#F45113, 0.45); radius: 10; Text { text: wiz == 5 ? "⛰ СОБРАТЬ ГРАФ" : "ДАЛЕЕ →"; font: mono; fontSize: 13; bold: true; color: wiz == 5 ? #181615 : #f7efe1; align: center }; onTap: {
+        Box { weight: 1; padding: [12, 12]; background: wiz == 5 ? accent : alpha(#F45113, 0.16); border: 1; borderColor: wiz == 5 ? accent : alpha(#F45113, 0.45); radius: 10; Text { text: wiz == 5 ? str.wizBuild : str.next; font: mono; fontSize: 13; bold: true; color: wiz == 5 ? #181615 : #f7efe1; align: center }; onTap: {
           if wiz < 5 {
             if wiz == 1 && trim(wHost) == "" { wHost = "core" }
             wiz = wiz + 1
           } else {
             let host = trim(wHost) == "" ? "core" : trim(wHost)
             let edge = wEdgeOn && trim(wEdge) != "" ? trim(wEdge) : ""
-            let storeT = wStore == "rag" ? "RAG-хранилище" : wStore == "md" ? "Хранилище MD" : "Хранилище"
-            let storeB = wStore == "rag" ? "Поиск и добавление фактов на Сервер: " + host + ". Правило: факт плюс источник." : wStore == "md" ? "Markdown-файлы рядом с заметками и кодом." : "Выберу хранилище позже."
-            let agentsT = wAgents == "phone" ? "Агенты на телефоне" : wAgents == "bots" ? "Внешние боты" : "Один оператор"
+            let storeT = wStore == "rag" ? str.storeRag : wStore == "md" ? str.storeMd : str.storeLater
+            let storeB = wStore == "rag" ? str.storeRagB(host) : wStore == "md" ? str.storeMdB : str.storeLaterB
+            let agentsT = wAgents == "phone" ? str.agPhone : wAgents == "bots" ? str.agBots : str.agSolo
             let fresh = [
-              { id: "${now}-w-a", title: "Область: инфраструктура", body: "Мой мир: машины, хранилище, помощники.", tags: "область, инфраструктура", upd: now },
-              { id: "${now}-w-h", title: "Сервер: " + host, body: "Главная машина. Связан: " + storeT + ", Агенты.", tags: "инфраструктура, сервер", upd: now },
-              edge != "" ? { id: "${now}-w-e", title: "Сервер: " + edge, body: "Вторая точка. Связан: Сервер: " + host + ".", tags: "инфраструктура, сервер", upd: now } : null,
+              { id: "${now}-w-a", title: str.areaInfra, body: str.areaInfraB, tags: "область, инфраструктура", upd: now },
+              { id: "${now}-w-h", title: str.srv + " " + host, body: str.srvMain(host, storeT), tags: "инфраструктура, сервер", upd: now },
+              edge != "" ? { id: "${now}-w-e", title: str.srv + " " + edge, body: str.edgeB(host), tags: "инфраструктура, сервер", upd: now } : null,
               { id: "${now}-w-s", title: storeT, body: storeB, tags: "инфраструктура, знания", upd: now },
-              wAgents != "" ? { id: "${now}-w-g", title: agentsT, body: "Помощники работают поверх " + storeT + ". Связан: Агенты.", tags: "агенты", upd: now } : null,
-              wJour ? { id: "${now}-w-j", title: "Борт-журнал", body: "Запись до и после работ на Сервер: " + host + ".", tags: "ритуалы, знания", upd: now } : null
+              wAgents != "" ? { id: "${now}-w-g", title: agentsT, body: str.agentsB(storeT), tags: "агенты", upd: now } : null,
+              wJour ? { id: "${now}-w-j", title: str.journal, body: str.journalB(host), tags: "ритуалы, знания", upd: now } : null
             ].filter(n => n != null)
             notes = fresh + notes
             view = "graph"
@@ -713,11 +1033,11 @@ app "ODDsidIan" {
       }
       Row {
         gap: 6
-        Box { weight: 1; padding: [8, 2, 6, 2]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 10; Column { gap: 3; align: center; Image { src: icPlus; size: 17; tint: accent }; Text { text: "заметка"; font: mono; fontSize: 9; color: #f7efe1 } }; onTap: { notes = [{ id: "${now}-${count(notes)}", title: "", body: "", tags: "", upd: now }] + notes; editId = first(notes).id; view = "edit" } }
-        Box { weight: 1; padding: [8, 2, 6, 2]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 10; Column { gap: 3; align: center; Image { src: icGraph; size: 17; tint: accent }; Text { text: "граф"; font: mono; fontSize: 9; color: #f7efe1 } }; onTap: view = "graph" }
-        Box { weight: 1; padding: [8, 2, 6, 2]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 10; Column { gap: 3; align: center; Image { src: icBook; size: 17; tint: accent }; Text { text: "база"; font: mono; fontSize: 9; color: #f7efe1 } }; onTap: notes = seed + filter(notes, n => count(seed, s => s.id == n.id) == 0) }
-        Box { weight: 1; padding: [8, 2, 6, 2]; background: alpha(#F45113, 0.14); border: 1; borderColor: alpha(#F45113, 0.55); radius: 10; Column { gap: 3; align: center; Image { src: icFolder; size: 17; tint: accent }; Text { text: "файлы"; font: mono; fontSize: 9; color: #f7efe1 } }; onTap: view = "md" }
-        Box { weight: 1; padding: [8, 2, 6, 2]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 10; Column { gap: 3; align: center; Image { src: icCal; size: 17; tint: accent }; Text { text: "сегодня"; font: mono; fontSize: 9; color: #f7efe1 } }; onTap: {
+        Box { weight: 1; padding: [8, 2, 6, 2]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 10; Column { gap: 3; align: center; Image { src: icPlus; size: 17; tint: accent }; Text { text: str.tileNote; font: mono; fontSize: 9; color: #f7efe1 } }; onTap: { notes = [{ id: "${now}-${count(notes)}", title: "", body: "", tags: "", upd: now }] + notes; editId = first(notes).id; view = "edit" } }
+        Box { weight: 1; padding: [8, 2, 6, 2]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 10; Column { gap: 3; align: center; Image { src: icGraph; size: 17; tint: accent }; Text { text: str.tileGraph; font: mono; fontSize: 9; color: #f7efe1 } }; onTap: view = "graph" }
+        Box { weight: 1; padding: [8, 2, 6, 2]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 10; Column { gap: 3; align: center; Image { src: icBook; size: 17; tint: accent }; Text { text: str.tileVault; font: mono; fontSize: 9; color: #f7efe1 } }; onTap: notes = seed + filter(notes, n => count(seed, s => s.id == n.id) == 0) }
+        Box { weight: 1; padding: [8, 2, 6, 2]; background: alpha(#F45113, 0.14); border: 1; borderColor: alpha(#F45113, 0.55); radius: 10; Column { gap: 3; align: center; Image { src: icFolder; size: 17; tint: accent }; Text { text: str.tileFiles; font: mono; fontSize: 9; color: #f7efe1 } }; onTap: view = "md" }
+        Box { weight: 1; padding: [8, 2, 6, 2]; background: alpha(#F45113, 0.1); border: 1; borderColor: alpha(#F45113, 0.4); radius: 10; Column { gap: 3; align: center; Image { src: icCal; size: 17; tint: accent }; Text { text: str.today; font: mono; fontSize: 9; color: #f7efe1 } }; onTap: {
           let dt = fmtTime(now, "yyyy-MM-dd")
           let ex = find(notes, n => n.title == dt)
           if ex == null {
@@ -731,7 +1051,7 @@ app "ODDsidIan" {
           }
         } }
       }
-      Input { text: q; placeholder: "поиск…"; clear: false; onChange: q = value }
+      Input { text: q; placeholder: str.search; clear: false; onChange: q = value }
 
       Column {
         gap: 4
@@ -741,15 +1061,15 @@ app "ODDsidIan" {
           if q == "" || contains(lower(n.title + " " + n.body + " " + n.tags), lower(q)) {
             Column {
               gap: 1
-              Text { text: n.title == "" ? "без названия" : n.title; onTap: { editId = n.id; view = "edit" } }
+              Text { text: n.title == "" ? str.untitled : n.title; onTap: { editId = n.id; view = "edit" } }
               Text { text: n.tags; style: small; color: muted }
             }
           }
         }
         if count(notes) == 0 {
-          Text { text: "Пусто. Собери инфраструктуру за 5 шагов — или положи демо-базу."; style: small; color: muted }
-          Box { padding: [10, 12]; background: #F45113; radius: 10; Row { gap: 6; align: center; Image { src: gem; height: 18 }; Text { text: "подключить инфраструктуру"; font: mono; fontSize: 12; bold: true; color: #181615 } }; onTap: { wiz = 1; view = "wiz" } }
-          Box { padding: [6, 8]; background: alpha(#F45113, 0.12); border: 1; borderColor: alpha(#F45113, 0.5); radius: 8; Row { gap: 5; align: center; Image { src: icSpark; size: 14; tint: accent }; Text { text: "демо-база (23 заметки)"; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: notes = seed + filter(notes, n => count(seed, s => s.id == n.id) == 0) }
+          Text { text: str.emptyHint; style: small; color: muted }
+          Box { padding: [10, 12]; background: #F45113; radius: 10; Row { gap: 6; align: center; Image { src: gem; height: 18 }; Text { text: str.connect; font: mono; fontSize: 12; bold: true; color: #181615 } }; onTap: { wiz = 1; view = "wiz" } }
+          Box { padding: [6, 8]; background: alpha(#F45113, 0.12); border: 1; borderColor: alpha(#F45113, 0.5); radius: 8; Row { gap: 5; align: center; Image { src: icSpark; size: 14; tint: accent }; Text { text: str.demoVault; font: mono; fontSize: 10; color: #f7efe1 } }; onTap: notes = seed + filter(notes, n => count(seed, s => s.id == n.id) == 0) }
         }
       }
       Spacer { height: screenInset }
@@ -777,11 +1097,11 @@ app "ODDsidIan" {
         Box { onTap: side = false; padding: [5, 8]; background: alpha(#F45113, 0.12); border: 1; borderColor: alpha(#F45113, 0.45); radius: 8; Image { src: icClose; size: 13; tint: accent } }
       }
       Text { text: "меню"; style: small; color: muted }
-      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icNote; size: 16; tint: accent }; Text { text: "заметки — ${count(notes)}"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "list"; side = false } }
-      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icSpark; size: 16; tint: accent }; Text { text: "подключить инфраструктуру"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "wiz"; wiz = 1; side = false } }
-      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icGraph; size: 16; tint: accent }; Text { text: "граф — ${count(laid)} узлов, ${count(edgesV)} связей"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "graph"; side = false } }
-      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icFolder; size: 16; tint: accent }; Text { text: "файлы базы — ${count(mdAll)}"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "md"; side = false } }
-      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icCal; size: 16; tint: accent }; Text { text: "сегодня"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: {
+      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icNote; size: 16; tint: accent }; Text { text: str.notesWith(count(notes)); font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "list"; side = false } }
+      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icSpark; size: 16; tint: accent }; Text { text: str.connect; font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "wiz"; wiz = 1; side = false } }
+      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icGraph; size: 16; tint: accent }; Text { text: str.graphWith(count(laid), count(edgesV)); font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "graph"; side = false } }
+      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icFolder; size: 16; tint: accent }; Text { text: str.filesWith(count(mdAll)); font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "md"; side = false } }
+      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icCal; size: 16; tint: accent }; Text { text: str.today; font: mono; fontSize: 13; color: #f7efe1 }; onTap: {
         let dt = fmtTime(now, "yyyy-MM-dd")
         let ex = find(notes, n => n.title == dt)
         if ex == null {
@@ -795,21 +1115,21 @@ app "ODDsidIan" {
         }
         side = false
       } }
-      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icPlus; size: 16; tint: accent }; Text { text: "новая заметка"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: {
+      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icPlus; size: 16; tint: accent }; Text { text: str.newNote; font: mono; fontSize: 13; color: #f7efe1 }; onTap: {
         notes = [{ id: "${now}-${count(notes)}", title: "", body: "", tags: "", upd: now }] + notes
         editId = first(notes).id
         view = "edit"
         side = false
       } }
-      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icSearch; size: 16; tint: accent }; Text { text: "поиск — строка внизу «заметок»"; font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "list"; q = ""; side = false } }
-      Text { text: "теги"; style: small; color: accent; bold: true }
+      Row { gap: 9; align: center; padding: [7, 4]; Image { src: icSearch; size: 16; tint: accent }; Text { text: str.searchHint; font: mono; fontSize: 13; color: #f7efe1 }; onTap: { view = "list"; q = ""; side = false } }
+      Text { text: str.tags; style: small; color: accent; bold: true }
       Flow {
         gap: 5
         for t in take(sortBy(tagList, t => -count(laid, n => contains(n.objs, t))), 14) {
           Text { text: t; font: mono; fontSize: 11; color: alpha(#F45113, 0.9); padding: [3, 6]; background: alpha(#F45113, 0.12); radius: 6; onTap: { q = t; view = "list"; side = false } }
         }
       }
-      Text { text: "области графа"; style: small; color: accent; bold: true }
+      Text { text: str.areas; style: small; color: accent; bold: true }
       for ar in areas {
         Row { gap: 9; align: center; padding: [5, 4]; Image { src: icFit; size: 13; tint: alpha(#e4d5bc, 0.9) }; Text { text: sub(ar.title, 8); font: mono; fontSize: 12; color: #e4d5bc }; onTap: { areaF = ar.id; view = "graph"; side = false } }
       }

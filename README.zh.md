@@ -19,7 +19,7 @@
 
 *单文件 · 无需构建 · 无需服务器 · 无需账号 · 完全离线。*
 
-<img src="media/graph.png" width="390" alt="图谱"/> <img src="media/focus.png" width="390" alt="聚焦"/>
+<img src="media/zh/graph.png" width="390" alt="图谱"/> <img src="media/zh/focus.png" width="390" alt="聚焦"/>
 
 </div>
 
@@ -29,11 +29,11 @@
 
 | 图谱 · 活地图 | 聚焦 · 强连接粒子流 | 分类文件库 |
 |---|---|---|
-| <img src="media/graph.png" width="240"/> | <img src="media/focus.png" width="240"/> | <img src="media/files.png" width="240"/> |
+| <img src="media/zh/graph.png" width="240"/> | <img src="media/zh/focus.png" width="240"/> | <img src="media/zh/files.png" width="240"/> |
 
 | 编辑器 · `[[维基链接]]` | 连接向导 | 右侧边栏 |
 |---|---|---|
-| <img src="media/editor.png" width="240"/> | <img src="media/wizard.png" width="240"/> | <img src="media/sidebar.png" width="240"/> |
+| <img src="media/zh/editor.png" width="240"/> | <img src="media/zh/wizard.png" width="240"/> | <img src="media/zh/sidebar.png" width="240"/> |
 
 ## ✨ 功能
 

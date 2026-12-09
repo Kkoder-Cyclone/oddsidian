@@ -19,7 +19,7 @@ a notes vault where every note is a node — and shared tags, name mentions and
 
 *One file. No build. No server. No account. Works offline.*
 
-<img src="media/graph.png" width="390" alt="graph view"/> <img src="media/focus.png" width="390" alt="focus mode"/>
+<img src="media/en/graph.png" width="390" alt="graph view"/> <img src="media/en/focus.png" width="390" alt="focus mode"/>
 
 </div>
 
@@ -29,11 +29,11 @@ a notes vault where every note is a node — and shared tags, name mentions and
 
 | Graph · living map | Focus · particles on strong links | Vault files by category |
 |---|---|---|
-| <img src="media/graph.png" width="240"/> | <img src="media/focus.png" width="240"/> | <img src="media/files.png" width="240"/> |
+| <img src="media/en/graph.png" width="240"/> | <img src="media/en/focus.png" width="240"/> | <img src="media/en/files.png" width="240"/> |
 
 | Editor · `[[wiki links]]` | Connect wizard | Right sidebar |
 |---|---|---|
-| <img src="media/editor.png" width="240"/> | <img src="media/wizard.png" width="240"/> | <img src="media/sidebar.png" width="240"/> |
+| <img src="media/en/editor.png" width="240"/> | <img src="media/en/wizard.png" width="240"/> | <img src="media/en/sidebar.png" width="240"/> |
 
 ## ✨ Features
 

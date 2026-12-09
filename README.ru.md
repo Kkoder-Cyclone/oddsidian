@@ -19,7 +19,7 @@
 
 *Один файл. Без сборки. Без сервера. Без аккаунта. Работает офлайн.*
 
-<img src="media/graph.png" width="390" alt="граф"/> <img src="media/focus.png" width="390" alt="фокус"/>
+<img src="media/ru/graph.png" width="390" alt="граф"/> <img src="media/ru/focus.png" width="390" alt="фокус"/>
 
 </div>
 
@@ -29,11 +29,11 @@
 
 | Граф · живая карта | Фокус · частицы на сильных связях | Файлы по категориям |
 |---|---|---|
-| <img src="media/graph.png" width="240"/> | <img src="media/focus.png" width="240"/> | <img src="media/files.png" width="240"/> |
+| <img src="media/ru/graph.png" width="240"/> | <img src="media/ru/focus.png" width="240"/> | <img src="media/ru/files.png" width="240"/> |
 
 | Редактор · `[[вики-ссылки]]` | Мастер подключения | Правый сайдбар |
 |---|---|---|
-| <img src="media/editor.png" width="240"/> | <img src="media/wizard.png" width="240"/> | <img src="media/sidebar.png" width="240"/> |
+| <img src="media/ru/editor.png" width="240"/> | <img src="media/ru/wizard.png" width="240"/> | <img src="media/ru/sidebar.png" width="240"/> |
 
 ## ✨ Возможности
 
