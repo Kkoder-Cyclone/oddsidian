@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="500" viewBox="0 0 1500 500">
+<rect width="1500" height="500" fill="#181615"/>
+<rect x="18" y="18" width="1464" height="464" rx="40" fill="none" stroke="#F45113" stroke-width="6"/>
+<g transform="translate(60,70) scale(13.2)">
+<polygon points="12,2.2 20.6,8.4 17.2,21.4 6.8,21.4 3.4,8.4" fill="#F45113"/>
+<polygon points="12,2.2 3.4,8.4 20.6,8.4" fill="#FF8A52">
+  <animate attributeName="fill-opacity" values="1;0.55;1" dur="3s" repeatCount="indefinite"/>
+</polygon>
+<polygon points="12,2.2 8.8,8.4 6.8,21.4 3.4,8.4" fill="#C93C0E"/>
+<polygon points="12,2.2 15.2,8.4 17.2,21.4 20.6,8.4" fill="#E8480F"/>
+<polygon points="8.8,8.4 15.2,8.4 12,21.4" fill="#FF6A33"/>
+<polygon points="12,2.2 8.8,8.4 15.2,8.4" fill="#FFE1CE">
+  <animate attributeName="fill-opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+</polygon>
+</g>
+<text x="430" y="215" font-family="monospace" font-size="96" font-weight="bold" fill="#f3e9d7" letter-spacing="6">ODDSIDIAN</text>
+<text x="436" y="322" font-family="monospace" font-size="36" fill="#F45113" letter-spacing="4">NOTES AS A LIVING KNOWLEDGE GRAPH</text>
+<rect x="436" y="368" width="740" height="6" fill="#3c342e"/>
+<text x="436" y="414" font-family="monospace" font-size="30" fill="#bda789">tags · mentions · [[wiki links]] → one organic map</text>
+<rect x="1120" y="60" width="320" height="52" rx="12" fill="#F45113"/>
+<text x="1280" y="96" text-anchor="middle" font-family="monospace" font-size="34" font-weight="bold" fill="#181615">ODDFRAME</text>
+<rect x="1120" y="120" width="320" height="52" rx="12" fill="#f3e9d7"/>
+<text x="1280" y="156" text-anchor="middle" font-family="monospace" font-size="30" font-weight="bold" fill="#181615">ODDSIDIAN</text>
+</svg>

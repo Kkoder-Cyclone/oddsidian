@@ -1,0 +1,115 @@
+<div align="center">
+
+<img src="media/banner.png" width="100%" alt="ODDsidIan"/>
+
+# ⛰️ ODDsidIan
+
+**你的笔记，是一张会呼吸的知识图谱——就在手机上。**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-F45113?style=flat-square)](LICENSE)
+![平台](https://img.shields.io/badge/平台-Android%20%2B%20Linux%20proot-181615?style=flat-square&color=f3e9d7)
+![构建](https://img.shields.io/badge/构建-owl%20·%20单文件-F45113?style=flat-square)
+![布局](https://img.shields.io/badge/布局-力导向图%20·%20无限世界-8ab55e?style=flat-square)
+
+[English](README.md) · [Русский](README.ru.md) · **中文**
+
+一个面向 **Omalauncher** 的 [owl 应用](https://github.com/SimonSchubert/omalauncher)：
+笔记库里每条笔记都是一个节点——共享标签、名称提及和 `[[维基链接]]`
+会把想法自动聚合成一张有机生长的知识地图。
+
+*单文件 · 无需构建 · 无需服务器 · 无需账号 · 完全离线。*
+
+<img src="media/graph.png" width="390" alt="图谱"/> <img src="media/focus.png" width="390" alt="聚焦"/>
+
+</div>
+
+---
+
+## 📸 一览
+
+| 图谱 · 活地图 | 聚焦 · 强连接粒子流 | 笔记列表 |
+|---|---|---|
+| <img src="media/graph.png" width="258"/> | <img src="media/focus.png" width="258"/> | <img src="media/notes.png" width="258"/> |
+
+| 编辑器 · `[[维基链接]]` | 分类文件库 | 右侧边栏 |
+|---|---|---|
+| <img src="media/editor.png" width="258"/> | <img src="media/files.png" width="258"/> | <img src="media/sidebar.png" width="258"/> |
+
+## ✨ 功能
+
+**图谱**
+- 🌍 **无限世界空间** —— 缩放和平移只是视口，永远不会打乱布局：
+  你摆好的，就留在那里。
+- 🧲 **反磁铁** —— 节点相互排斥，连线把成对节点拉回既定距离。
+  无连接的群组自然散开，地图永远不会挤成一团。
+- ❄️ **收敛并冻结** —— 全局冷却让模拟稳定收束，图谱停在它该在的位置，
+  并且 **重启后原样保留**。
+- 👆 **点击 = 镜头滑行** —— 视图自动居中被点击的节点；双指缩放时，
+  聚焦节点始终钉在屏幕中央。
+- ✨ **聚焦模式** —— 邻居保持明亮，其余变暗；粒子只沿 **最强的连接**
+  流动。细线，不做烟花。
+- 🪄 **整理 / 恢复** —— 一键自动排布整个图谱；按钮点亮变成 *恢复*，
+  一键回到你自己摆好的布局。
+
+**笔记库**
+- 🔗 **连接自动生长**：共享标签、正文中提到的其他笔记标题、
+  点击即创建的 `[[维基链接]]`。
+- 🌱 新笔记七天内泛绿光。
+- 🗂 **文件视图** —— 库中所有 `.md` 按类别分组（根目录、任务、知识、
+  智能体记忆、项目），每个文件带说明；点击即在编辑器打开。
+- 📅 **今天** —— 带日期的日志笔记，第一次点击自动创建。
+- 🎛 **右侧边栏** —— 导航、标签云、作为筛选器的图谱领域。
+- 🖤 **黑纸主题** —— 墨色 `#181615`、橙色 `#F45113`、米色 `#f3e9d7`，
+  Days One + Rubik 字体，全矢量图标。ODDFrame 视觉识别。
+
+## 🔄 智能体循环（AGA）
+
+ODDsidIan 为一台 **运行编程智能体** 的手机而生。笔记库是它们的共享记忆：
+
+```
+评审 ──▶ 智能体追加笔记（做了什么、定了什么）
+     ──▶ 智能体为相关节点补标签和 [[连接]]
+     ──▶ 图谱重新生长，泛起新鲜的绿光
+     ──▶ 下一次会话从更好的地图出发
+```
+
+智能体在学习，它所在的基础设施在自我记录，你眼前的地图永远是最新的。
+库里的每个 `.md` 文件，人可以编辑，智能体也可以编辑——**文件** 视图
+是共同的地面：点击在编辑器打开，或让智能体修改同一路径。我们的智能体
+舰队在每次评审后都跑这个循环；本 README 顶部的图谱，就是这样一个笔记库
+经过一周智能体工作后的样子。
+
+## 📦 安装
+
+需要已开启 Linux 侧的 [Omalauncher](https://github.com/SimonSchubert/omalauncher)。
+
+1. 把应用复制到组件目录：
+   ```sh
+   cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/
+   ```
+2. 它会立即出现在抽屉里。
+3. 首次运行点击 **база**（笔记库）——23 条虚构的基础设施/智能体演示笔记
+   会自动排布并建立连接。删掉它们，开始写你自己的。
+
+## 🧪 演示数据
+
+截图中的所有名称——`Сервер: core-ru`、`Сервер: edge-us`、`Агент: Вега`、
+`/home/user/...`——均为 **虚构**，用于让图谱展示自己。本仓库不指向任何
+真实基础设施。
+
+## 🏔 关于
+
+**ODDsidIan** 是 CYCLONE 生态的一部分。
+
+设计工作室与开发 —— **[cyclonev2.com](https://cyclonev2.com)**
+（ODDFrame 视觉识别：黑纸 + 橙色）。
+
+## 📄 许可
+
+[MIT](LICENSE) —— 拿去用，拿去改。
+
+---
+
+<div align="center">
+<sub>⛰️ ODDSIDIAN · 黑纸，橙火，一张有机生长的地图</sub>
+</div>

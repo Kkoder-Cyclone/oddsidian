@@ -1,118 +1,120 @@
 <div align="center">
 
+<img src="media/banner.png" width="100%" alt="ODDsidIan"/>
+
 # ⛰️ ODDsidIan
 
 **Your notes as a living knowledge graph — right on your phone.**
 
-An owl app for [Omalauncher](https://github.com/SimonSchubert/omalauncher):
-a notes vault where every note is a node, and shared tags, name mentions
-and `[[wiki links]]` pull thoughts together into an organic, auto-arranged graph.
+[![License: MIT](https://img.shields.io/badge/License-MIT-F45113?style=flat-square)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-Android%20%2B%20Linux%20proot-181615?style=flat-square&color=f3e9d7)
+![Made with](https://img.shields.io/badge/made%20with-owl%20·%20one%20file-F45113?style=flat-square)
+![Layout](https://img.shields.io/badge/layout-force--directed%20·%20world%20space-8ab55e?style=flat-square)
 
-`MIT` · `owl` · `Android + Linux (proot)` · `works offline`
+**EN** · [Русский](README.ru.md) · [中文](README.zh.md)
 
-<img src="media/graph.png" width="380" alt="ODDsidIan graph view"/> <img src="media/focus.png" width="380" alt="ODDsidIan focus mode"/>
+An [owl app](https://github.com/SimonSchubert/omalauncher) for **Omalauncher**:
+a notes vault where every note is a node — and shared tags, name mentions and
+`[[wiki links]]` pull thoughts together into one organic, auto-arranged map.
+
+*One file. No build. No server. No account. Works offline.*
+
+<img src="media/graph.png" width="390" alt="graph view"/> <img src="media/focus.png" width="390" alt="focus mode"/>
 
 </div>
 
 ---
 
-## Why
+## 📸 Everything it shows you
 
-Notes apps give you a list. ODDsidIan gives you a **map**: infrastructure next to
-projects, agents next to the engines they run on, journal entries glowing green
-when they were touched this week. You see what your knowledge *is*, not just
-where it is.
-
-Built in OWL — the declarative UI language of Omalauncher — so the whole app is
-**one ~1000-line text file**. No build step, no server, no account.
-
-## Screenshots
-
-| Graph | Focus + particles | Notes list |
+| Graph · living map | Focus · particles on strong links | Notes |
 |---|---|---|
-| <img src="media/graph.png" width="250"/> | <img src="media/focus.png" width="250"/> | <img src="media/notes.png" width="250"/> |
+| <img src="media/graph.png" width="258"/> | <img src="media/focus.png" width="258"/> | <img src="media/notes.png" width="258"/> |
 
-| Editor with `[[wiki links]]` | Files of the vault | Right sidebar |
+| Editor · `[[wiki links]]` | Vault files by category | Right sidebar |
 |---|---|---|
-| <img src="media/editor.png" width="250"/> | <img src="media/files.png" width="250"/> | <img src="media/sidebar.png" width="250"/> |
+| <img src="media/editor.png" width="258"/> | <img src="media/files.png" width="258"/> | <img src="media/sidebar.png" width="258"/> |
 
-## Features
+## ✨ Features
 
 **The graph**
-- Force-directed layout in unbounded world space — Obsidian-style: zoom and pan
-  are just a viewport, they never disturb the arrangement.
-- Anti-magnets: nodes repel each other and never clump; links pull pairs to
-  their rest length. Unlinked clusters drift apart on their own.
-- Global cooling: the simulation converges and **freezes solid** — the graph
-  stays exactly where you left it, even after a restart (layout is persisted).
-- Tap a node → the camera glides to center it. Pinch-zoom keeps the focused
-  node anchored in the middle.
-- Focus mode: neighbors stay bright, dimming the rest; particles run along the
-  strongest links only — thin lines, no fireworks.
-- **Разложить / Restore**: one tap re-arranges the whole graph automatically;
-  the button lights up and turns into *Restore* to roll back to your own layout.
+- 🌍 **Unbounded world space** — zoom and pan are just a viewport. They never
+  disturb the arrangement: what you arranged stays arranged.
+- 🧲 **Anti-magnets** — nodes repel each other, links pull pairs to their rest
+  length. Unlinked clusters drift apart on their own and the map never clumps.
+- ❄️ **Converges and freezes** — a global cool-down settles the simulation, so
+  the graph stops exactly where it should and **persists across restarts**.
+- 👆 **Tap = camera glide** — the view centers on the tapped node; pinch-zoom
+  keeps the focused node anchored in the middle.
+- ✨ **Focus mode** — neighbors stay bright, the rest dims, and particles run
+  along the **strongest** links only. Thin lines. No fireworks.
+- 🪄 **Arrange / Restore** — one button lays the whole graph out automatically,
+  lights up, and becomes *Restore* to roll back to your own layout.
 
 **The vault**
-- Links grow themselves: shared tags, a note title mentioned in another note's
-  body, and `[[wiki links]]` with tap-to-create.
-- Fresh notes pulse green for 7 days.
-- Right sidebar: navigation, tag cloud, graph areas (filters).
-- Files view: every `.md` of your vault with a hint of what it holds; tap to open
-  in the editor.
-- Today view: a dated journal note, created on first tap.
-- Fully vector icons, "black paper" dark theme with an orange accent — the
-  ODDFrame identity.
+- 🔗 **Links grow themselves**: shared tags, a title mentioned in another
+  note's body, and `[[wiki links]]` with tap-to-create.
+- 🌱 Fresh notes glow green for 7 days.
+- 🗂 **Files view** — every `.md` of the vault grouped by category (root,
+  tasks, knowledge, agent memory, projects) with a hint of what each file
+  holds; tap to open in the editor.
+- 📅 **Today** — a dated journal note, created on the first tap.
+- 🎛 **Right sidebar** — navigation, tag cloud, graph areas as filters.
+- 🖤 **Black-paper theme** — ink `#181615`, orange `#F45113`, cream `#f3e9d7`,
+  Days One + Rubik, fully vector icons. The ODDFrame identity.
 
-## Install
+## 🔄 The agent loop (AGA)
+
+ODDsidIan was built for a phone that **runs coding agents**. The vault is their
+shared memory:
+
+```
+review ──▶ agent appends a note (what was done, what was decided)
+       ──▶ agent adds tags and [[links]] to the touched nodes
+       ──▶ the graph re-grows and glows fresh
+       ──▶ next session starts from a better map
+```
+
+The agent learns, the infrastructure it lives in documents itself, and the map
+you look at is always current. Every `.md` file in the vault is editable by a
+human *or* an agent — the **Files** view is the common ground: tap to open in
+the editor, or let your agent edit the same paths. Our own fleet runs this loop
+after every review; the graph at the top of this README is what such a vault
+looks like after a week of agent work.
+
+## 📦 Install
 
 You need [Omalauncher](https://github.com/SimonSchubert/omalauncher) with the
 Linux side enabled.
 
-```sh
-cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/
-```
+1. Copy the app into the widgets folder:
+   ```sh
+   cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/
+   ```
+2. It appears in the drawer instantly.
+3. On first run press **база** ("vault") — 23 demo notes of a fictional
+   infra/agents setup will lay down and link themselves. Delete them and
+   write your own.
 
-The app appears in the drawer instantly. Press **база** ("vault") on first run
-to lay down the demo knowledge graph — 23 notes of a fictional infra/agents
-setup that shows how linking works. Delete them and write your own.
+## 🧪 The demo data
 
-## How edges are made
+Every name in the screenshots — `Сервер: core-ru`, `Сервер: edge-us`,
+`Агент: Вега`, `/home/user/...` — is **fictional**, seeded so the graph
+demonstrates itself. Nothing in this repository points at real infrastructure.
 
-```
-note "Сервер: core-ru"  tags: infra, server
-note "RAG-хранилище"    tags: infra, knowledge
-        └── body mentions "Сервер: core-ru"  → mention edge (strong)
-shared tag "infra"                                    → tag edge
-[[Знания MD]]                                         → wiki edge (strong)
-```
+## 🏔 About
 
-Weak edges are drawn faint; a node's strongest links get the running particles.
+**ODDsidIan** is part of the CYCLONE ecosystem.
 
-## The demo data
+Design studio & development — **[cyclonev2.com](https://cyclonev2.com)**
+(ODDFrame identity, black paper + orange).
 
-All names in the screenshots — `Сервер: core-ru`, `Сервер: edge-us`,
-`Агент: Вега`, `/home/user/...` — are **fictional**, seeded so the graph
-demonstrates itself. Nothing in this repo points at real infrastructure.
+## 📄 License
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+[MIT](LICENSE) — use it, fork it, make it yours.
 
 ---
 
 <div align="center">
-
-### 🇷🇺 Коротко по-русски
-
-**ODDsidIan** — заметки в виде живого графа знаний для Omalauncher.
-Один файл owl: связи сами растут из общих тегов, упоминаний и `[[вики-ссылок]]`;
-физика графа с «антимагнитами» и остыванием сходится и замирает — раскладка
-сохраняется после перезапуска. Тап — камера доезжает до узла, щипок — зум
-держит узел в центре. Кнопка «разложить» раскладывает граф автоматом и
-превращается в «восстановить». Справа — сайдбар с навигацией, тегами и
-областями; отдельная вьюха показывает все `.md`-файлы хранилища.
-
-Установка: скопируйте `owl/ODDsidIan.owl` в `~/.config/omalauncher/widgets/`.
-Данные на скриншотах вымышленные. Лицензия MIT.
-
+<sub>⛰️ ODDSIDIAN · black paper, orange fire, one organic map</sub>
 </div>
