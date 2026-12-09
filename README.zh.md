@@ -81,18 +81,26 @@ ODDsidIan 为一台 **运行编程智能体** 的手机而生。笔记库是它�
 舰队在每次评审后都跑这个循环；本 README 顶部的图谱，就是这样一个笔记库
 经过一周智能体工作后的样子。
 
-## 📦 安装
+## 📦 安装——开箱即用的全栈
 
-需要已开启 Linux 侧的 [Omalauncher](https://github.com/SimonSchubert/omalauncher)。
-
-1. 把应用复制到组件目录：
+1. **Omalauncher**（承载一切的启动器）：
+   [Google Play](https://play.google.com/store/apps/details?id=dev.omalauncher) ·
+   [APKPure](https://apkpure.com/omalauncher/dev.omalauncher)
+2. 在 Omalauncher 中：**设置 → Linux**——启用 proot Arch 侧（几分钟）。
+3. 把应用放进组件目录：
    ```sh
    cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/
    ```
-2. 它会立即出现在抽屉里。
-3. 首次运行点击 **база**（笔记库）——23 条虚构的基础设施/智能体演示笔记
-   会自动排布并建立连接。删掉它们，开始写你自己的。
+4. 首次运行点 **база**（演示库）——23 条虚构基础设施的演示笔记会自动排布并互连。
+   删掉它们，写你自己的。
+5. **智能体，开箱认证**——在启动器的栏里选一个客户端，登录一次，
+   笔记库就成了它的共享记忆。推荐客户端：
+   `Claude Code` · `OpenAI Codex` · `OpenCode` · `Qwen Code` · `Oh My Pi` · `Hermes`
+   （抽屉里还有约 15 个）。
+6. **界面开箱即用**：英语、俄语、中文——跟随手机语言，可随时在侧边栏切换
+   （EN · RU · 中）。
 
+整个循环——商店里的启动器、图谱应用、一次认证的智能体——十分钟左右装进手机。
 ## 🧪 演示数据
 
 截图中的所有名称——`Сервер: core-ru`、`Сервер: edge-us`、`Агент: Вега`、
