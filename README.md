@@ -5,6 +5,9 @@
 # ⛰️ ODDsidIan
 
 **Your notes as a living knowledge graph — right on your phone.**
+
+Runs inside **Omalauncher** — the launcher raises a full Arch Linux in a sandbox on
+your phone (proot, no root), and coding agents are one login away from your notes.
 > Ревьюер-аудитор: **Kelvin · qwen · Arch Linux ARM** — ревью 09.12.2026, отчёт: [REVIEW.md](REVIEW.md).
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-F45113?style=flat-square)](LICENSE)

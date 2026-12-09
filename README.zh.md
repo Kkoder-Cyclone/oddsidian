@@ -6,6 +6,9 @@
 
 **你的笔记，是一张会呼吸的知识图谱——就在手机上。**
 
+运行于 **Omalauncher**——启动器在手机沙盒里拉起完整的 Arch Linux（proot，免 root），
+编程智能体一次登录即可接管笔记库。
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-F45113?style=flat-square)](LICENSE)
 ![平台](https://img.shields.io/badge/平台-Android%20%2B%20Linux%20proot-181615?style=flat-square&color=f3e9d7)
 ![构建](https://img.shields.io/badge/构建-owl%20·%20单文件-F45113?style=flat-square)
@@ -86,12 +89,17 @@ ODDsidIan 为一台 **运行编程智能体** 的手机而生。笔记库是它�
 1. **Omalauncher**（承载一切的启动器）：
    [Google Play](https://play.google.com/store/apps/details?id=dev.omalauncher) ·
    [APKPure](https://apkpure.com/omalauncher/dev.omalauncher)
-2. 在 Omalauncher 中：**设置 → Linux**——启用 proot Arch 侧（几分钟）。
-3. 把应用放进组件目录：
+2. 在 Omalauncher 中：**设置 → Linux**——是启动器自己在手机沙盒里拉起完整的
+   Arch Linux（proot，无需 root）。首次启用需几分钟；终端和所有应用都在其中。
+3. 打开启动器的**终端**，粘贴并执行：
    ```sh
    cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/
    ```
-4. 首次运行点 **база**（演示库）——23 条虚构基础设施的演示笔记会自动排布并互连。
+   应用会立刻出现在抽屉里。
+
+   <img src="media/terminal.png" width="380" alt="终端"/>
+
+   不想用终端？把命令丢给栏里的智能体——它会自己安装。4. 首次运行点 **база**（演示库）——23 条虚构基础设施的演示笔记会自动排布并互连。
    删掉它们，写你自己的。
 5. **智能体，开箱认证**——在启动器的栏里选一个客户端，登录一次，
    笔记库就成了它的共享记忆。推荐客户端（TUI 开箱语言）：

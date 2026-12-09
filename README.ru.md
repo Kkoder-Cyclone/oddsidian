@@ -6,6 +6,10 @@
 
 **Заметки как живой граф знаний — прямо на телефоне.**
 
+Работает внутри **Omalauncher** — лаунчер сам поднимает полный Arch Linux в
+песочнице на телефоне (proot, без root), а кодинг-агенты в одном логине от твоих
+заметок.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-F45113?style=flat-square)](LICENSE)
 ![Платформа](https://img.shields.io/badge/платформа-Android%20%2B%20Linux%20proot-181615?style=flat-square&color=f3e9d7)
 ![Сделано на](https://img.shields.io/badge/сделано%20на-owl%20·%20один%20файл-F45113?style=flat-square)
@@ -90,11 +94,18 @@ ODDsidIan создан для телефона, на котором **работ
 1. **Omalauncher** (лаунчер, в котором всё живёт):
    [Google Play](https://play.google.com/store/apps/details?id=dev.omalauncher) ·
    [APKPure](https://apkpure.com/omalauncher/dev.omalauncher)
-2. В Omalauncher: **Настройки → Linux** — включи proot-сторону Arch (несколько минут).
-3. Положи приложение в папку виджетов:
+2. В Omalauncher: **Настройки → Linux** — это сам лаунчер поднимает полный Arch Linux
+   в песочнице на твоём телефоне (proot, без root). Первое включение — несколько минут;
+   терминал и все приложения живут внутри него.
+3. Открой **терминал** лаунчера, вставь и выполни:
    ```sh
    cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/
    ```
+   Приложение появится в ящике мгновенно.
+
+   <img src="media/terminal.png" width="380" alt="терминал"/>
+
+   Не хочется в терминал? Скинь команду агенту в баре — он поставит сам.
 4. Первый запуск: нажми **база** — 23 демо-заметки вымышленной инфраструктуры
    разложатся и свяжутся сами. Удали их и пиши свои.
 5. **Агенты, вход из коробки** — выбери клиента в баре лаунчера, войди один раз,
