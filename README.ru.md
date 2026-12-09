@@ -39,9 +39,9 @@
 |---|---|---|
 | <img src="media/ru/editor.png" width="240"/> | <img src="media/ru/links.png" width="240"/> | <img src="media/ru/why.png" width="240"/> |
 
-| Мастер подключения · LLM или подсказки | Правый сайдбар | Заметки |
+| Мастер подключения · LLM или подсказки | Правый сайдбар |
 |---|---|---|
-| <img src="media/ru/wizard.png" width="240"/> | <img src="media/ru/sidebar.png" width="240"/> | <img src="media/ru/notes.png" width="240"/> |
+| <img src="media/ru/wizard.png" width="240"/> | <img src="media/ru/sidebar.png" width="240"/> | |
 
 ## ✨ Возможности
 

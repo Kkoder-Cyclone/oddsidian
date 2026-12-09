@@ -38,9 +38,9 @@
 |---|---|---|
 | <img src="media/zh/editor.png" width="240"/> | <img src="media/zh/links.png" width="240"/> | <img src="media/zh/why.png" width="240"/> |
 
-| 连接向导 · LLM 或提示 | 右侧边栏 | 笔记 |
+| 连接向导 · LLM 或提示 | 右侧边栏 |
 |---|---|---|
-| <img src="media/zh/wizard.png" width="240"/> | <img src="media/zh/sidebar.png" width="240"/> | <img src="media/zh/notes.png" width="240"/> |
+| <img src="media/zh/wizard.png" width="240"/> | <img src="media/zh/sidebar.png" width="240"/> | |
 
 ## ✨ 功能
 

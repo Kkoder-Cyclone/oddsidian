@@ -39,9 +39,9 @@ a notes vault where every note is a node — and shared tags, name mentions and
 |---|---|---|
 | <img src="media/en/editor.png" width="240"/> | <img src="media/en/links.png" width="240"/> | <img src="media/en/why.png" width="240"/> |
 
-| Connect wizard · LLM or hints | Right sidebar | Notes |
+| Connect wizard · LLM or hints | Right sidebar |
 |---|---|---|
-| <img src="media/en/wizard.png" width="240"/> | <img src="media/en/sidebar.png" width="240"/> | <img src="media/en/notes.png" width="240"/> |
+| <img src="media/en/wizard.png" width="240"/> | <img src="media/en/sidebar.png" width="240"/> | |
 
 ## ✨ Features
 
