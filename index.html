@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODDsidIan — заметки как живой граф знаний</title>
+<meta name="description" content="ODDsidIan — owl-приложение для Omalauncher: заметки как живой граф знаний. Теги, упоминания, вики-ссылки. EN/RU/中文.">
+<link rel="icon" href="media/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Days+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#181615;--paper:#f3e9d7;--accent:#F45113;--sand:#bda789;--card:#211e1c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font-family:Rubik,sans-serif;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Days One",Rubik,sans-serif;font-weight:400;letter-spacing:.04em}
+a{color:var(--accent)}
+.frame{border:3px solid var(--accent);border-radius:18px;background:linear-gradient(180deg,#1c1a18,#181615);position:relative;overflow:hidden}
+.frame::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(243,233,215,.015) 3px 4px);pointer-events:none}
+header{padding:26px 0 10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.gem{width:64px;height:64px;flex:none}
+h1{font-size:clamp(30px,6vw,54px);color:var(--paper)}
+h1 span{color:var(--accent)}
+.tag{font-family:"Days One";letter-spacing:.14em;font-size:13px;color:var(--ink);background:var(--paper);padding:3px 12px;border-radius:8px}
+.tag.o{background:var(--accent)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+.badge{font-family:"Days One";font-size:12px;padding:5px 14px;border-radius:8px;background:#26221f;border:1px solid #3a332e;color:var(--sand)}
+.badge b{color:var(--paper);font-weight:500}
+.slogan{font-family:"Days One";font-size:clamp(18px,3.4vw,26px);text-align:center;margin:0 auto 26px;max-width:760px}
+.hero{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;justify-content:center;margin-bottom:34px}
+.hero img{width:250px;border-radius:14px;border:1px solid #3a332e;transition:transform .25s}
+.hero img:hover{transform:translateY(-4px)}
+section{padding:26px 0}
+h2{font-size:clamp(20px,3.4vw,28px);margin-bottom:18px;color:var(--paper)}
+h2::before{content:"⛰ ";color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.grid img{width:100%;border-radius:14px;border:1px solid #3a332e;display:block;transition:transform .25s}
+.grid img:hover{transform:translateY(-4px)}
+.cap{font-size:13px;color:var(--sand);text-align:center;margin-top:6px}
+ul{list-style:none}
+li{padding-left:26px;position:relative;margin-bottom:10px}
+li::before{content:"⛰";position:absolute;left:0;color:var(--accent);font-size:12px;top:4px}
+b{color:var(--paper)}
+.code{background:#0f0e0d;border:1px solid #3a332e;border-radius:12px;padding:14px 18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.code button{background:var(--accent);color:var(--ink);border:0;border-radius:8px;padding:6px 14px;font-family:"Days One";cursor:pointer;font-size:12px}
+.steps{counter-reset:st}
+.steps li{counter-increment:st;padding-left:40px}
+.steps li::before{content:counter(st);font-family:"Days One";color:var(--accent);font-size:18px;top:0}
+.terms{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.term{background:#0f0e0d;border:1px solid var(--accent);border-radius:12px;padding:16px 20px;font-family:ui-monospace,monospace;font-size:12.5px;color:var(--paper);min-width:280px;flex:1}
+.term .p{color:var(--accent)}
+.term .g{color:#8ab55e}
+.term .m{color:var(--sand)}
+.langs{display:flex;gap:10px;justify-content:center;margin:20px 0 0}
+.langs button{font-family:"Days One";font-size:14px;padding:8px 22px;border-radius:10px;border:1px solid #3a332e;background:#26221f;color:var(--sand);cursor:pointer}
+.langs button.on{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.lang{display:none}
+.lang.on{display:block}
+footer{border-top:1px solid #2e2822;margin-top:40px;padding:26px 0 40px;text-align:center;color:var(--sand);font-size:14px}
+footer b{color:var(--paper)}
+.cr{display:inline-block;width:14px;height:14px;background:var(--accent);clip-path:polygon(50% 0,100% 28%,82% 100%,18% 100%,0 28%);margin-right:6px;vertical-align:-2px}
+@media(max-width:640px){.hero img{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<svg class="gem" viewBox="0 0 24 24"><polygon points="12,2.2 20.6,8.4 17.2,21.4 6.8,21.4 3.4,8.4" fill="#F45113"/><polygon points="12,2.2 3.4,8.4 20.6,8.4" fill="#FF8A52"/><polygon points="12,2.2 8.8,8.4 6.8,21.4 3.4,8.4" fill="#C93C0E"/><polygon points="12,2.2 15.2,8.4 17.2,21.4 20.6,8.4" fill="#E8480F"/><polygon points="8.8,8.4 15.2,8.4 12,21.4" fill="#FF6A33"/><polygon points="12,2.2 8.8,8.4 15.2,8.4" fill="#FFE1CE"/></svg>
+<h1><span>ODD</span>SIDIAN</h1>
+<span class="tag o">ODDFRAME</span>
+<span class="tag">ODDSIDIAN</span>
+</header>
+
+<div class="langs">
+<button class="on" onclick="setlang('ru',this)">Русский</button>
+<button onclick="setlang('en',this)">English</button>
+</div>
+
+<p class="slogan ru lang on">Заметки как живой граф знаний — прямо на телефоне.</p>
+<p class="slogan en lang">Your notes as a living knowledge graph — right on your phone.</p>
+
+<div class="hero">
+<img src="media/ru/graph.png" alt="" class="lang ru on">
+<img src="media/ru/focus.png" alt="" class="lang ru on">
+<img src="media/en/graph.png" alt="" class="lang en">
+<img src="media/en/focus.png" alt="" class="lang en">
+</div>
+
+<section class="lang ru on">
+<h2>Что ты видишь</h2>
+<div class="grid">
+<div><img src="media/ru/files.png" loading="lazy"><div class="cap">Файлы хранилища по категориям</div></div>
+<div><img src="media/ru/links.png" loading="lazy"><div class="cap">Ручная связка заметок</div></div>
+<div><img src="media/ru/why.png" loading="lazy"><div class="cap">Почему связано</div></div>
+<div><img src="media/ru/editor.png" loading="lazy"><div class="cap">Редактор с [[вики-ссылками]]</div></div>
+<div><img src="media/ru/wizard.png" loading="lazy"><div class="cap">Мастер подключения</div></div>
+<div><img src="media/ru/sidebar.png" loading="lazy"><div class="cap">Правый сайдбар</div></div>
+</div>
+</section>
+<section class="lang en">
+<h2>What you see</h2>
+<div class="grid">
+<div><img src="media/en/files.png" loading="lazy"><div class="cap">Vault files by category</div></div>
+<div><img src="media/en/links.png" loading="lazy"><div class="cap">Manual note linking</div></div>
+<div><img src="media/en/why.png" loading="lazy"><div class="cap">Why linked</div></div>
+<div><img src="media/en/editor.png" loading="lazy"><div class="cap">Editor with [[wiki links]]</div></div>
+<div><img src="media/en/wizard.png" loading="lazy"><div class="cap">Connect wizard</div></div>
+<div><img src="media/en/sidebar.png" loading="lazy"><div class="cap">Right sidebar</div></div>
+</div>
+</section>
+
+<section class="lang ru on">
+<h2>Возможности</h2>
+<ul>
+<li><b>Живой граф</b> — связи растут сами: общие теги, упоминания названий, [[вики-ссылки]].</li>
+<li><b>Ручная связка</b> — кнопка «связать заметки», поиск, прямые связи с удалением.</li>
+<li><b>Анти-магниты</b> — узлы отталкиваются, карта не слипается; раскладка сохраняется после перезапуска.</li>
+<li><b>Тап = камера доезжает</b> до узла; щипок держит узел в центре.</li>
+<li><b>Мастер подключения</b> — 5 шагов: с LLM-агентом или с подсказками.</li>
+<li><b>Файлы хранилища</b> по категориям — каждый .md правит человек или агент.</li>
+<li><b>Три языка</b> интерфейса: English · Русский · 中文.</li>
+</ul>
+<h2>Агентный цикл (AGA)</h2>
+<ul>
+<li>Ревью — агент дописывает заметку и связи к тронутым узлам.</li>
+<li>Граф отрастает и светится свежим — карта перед глазами всегда актуальна.</li>
+<li>Каждый .md правит человек или агент — «Файлы» здесь общий ground.</li>
+</ul>
+</section>
+
+<section class="lang en">
+<h2>Features</h2>
+<ul>
+<li><b>Living graph</b> — links grow themselves: shared tags, name mentions, [[wiki links]].</li>
+<li><b>Manual linking</b> — a "link notes" button, search, direct links with one-tap remove.</li>
+<li><b>Anti-magnets</b> — nodes repel, the map never clumps; the layout persists across restarts.</li>
+<li><b>Tap = camera glide</b> to the node; pinch keeps the focused node centered.</li>
+<li><b>Connect wizard</b> — 5 guided steps: with an LLM agent or with hints.</li>
+<li><b>Vault files</b> by category — every .md edited by a human or an agent.</li>
+<li><b>Three languages</b>: English · Русский · 中文.</li>
+</ul>
+<h2>The agent loop (AGA)</h2>
+<ul>
+<li>After each review an agent appends a note and links to the touched nodes.</li>
+<li>The graph re-grows and glows fresh — the map is always current.</li>
+<li>Every .md is edited by a human or an agent — the Files view is the shared ground.</li>
+</ul>
+</section>
+
+<section class="lang ru on">
+<h2>📦 Установка — полный стек из коробки</h2>
+<ul class="steps">
+<li><b>Omalauncher</b> — лаунчер, сам поднимающий Linux в песочнице на телефоне:
+<a href="https://play.google.com/store/apps/details?id=dev.omalauncher">Google Play</a> ·
+<a href="https://apkpure.com/omalauncher/dev.omalauncher">APKPure</a></li>
+<li>Настройки → Linux — включи proot-сторону Arch (несколько минут).</li>
+</ul>
+<p style="margin:8px 0">Открой терминал, вставь и выполни:</p>
+<div class="code"><span id="cmd">cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/</span><button onclick="navigator.clipboard.writeText('cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/')">копировать</button></div>
+<p style="margin:8px 0">Приложение появится в ящике мгновенно. Нажми <b>база</b> — демо-граф соберётся сам.<br>Не хочется в терминал? Скинь команду агенту в баре — он поставит сам.</p>
+</section>
+
+<section class="lang en">
+<h2>📦 Install — the full stack, out of the box</h2>
+<ul class="steps">
+<li><b>Omalauncher</b> — the launcher that raises Linux in a sandbox on your phone:
+<a href="https://play.google.com/store/apps/details?id=dev.omalauncher">Google Play</a> ·
+<a href="https://apkpure.com/omalauncher/dev.omalauncher">APKPure</a></li>
+<li>Settings → Linux — enable the proot Arch side (a few minutes).</li>
+</ul>
+<p style="margin:8px 0">Open the terminal, paste and run:</p>
+<div class="code"><span id="cmd">cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/</span><button onclick="navigator.clipboard.writeText('cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/')">copy</button></div>
+<p style="margin:8px 0">The app appears in the drawer instantly. Press <b>база</b> — the demo graph assembles itself.<br>No terminal mood? Send the command to your agent in the bar — it installs it itself.</p>
+</section>
+
+<section class="lang ru on">
+<h2>👥 Разработчики</h2>
+<ul>
+<li><b>Kkoder-Cyclone</b> — продукт, инфраструктура, айдентика ODDFrame.</li>
+<li><b>Claude Code (Atlas)</b> — агент-разработчик: интерфейс, физика графа, три языка, мастер подключения.</li>
+<li>Дизайн-студия — <a href="https://cyclonev2.com">cyclonev2.com</a> (ODDFrame).</li>
+</ul>
+</section>
+
+<section class="lang en">
+<h2>👥 Developers</h2>
+<ul>
+<li><b>Kkoder-Cyclone</b> — product, infrastructure, the ODDFrame identity.</li>
+<li><b>Claude Code (Atlas)</b> — the agent that designed and built the app: interface, graph physics, trilingual i18n, the connect wizard.</li>
+<li>Design studio — <a href="https://cyclonev2.com">cyclonev2.com</a> (ODDFrame).</li>
+</ul>
+</section>
+
+<footer class="lang ru on"><span class="cr"></span><b>ODDSIDIAN</b> · чёрная бумага, оранжевый огонь, одна живая карта · <b>MIT</b> · данные остаются на телефоне</footer>
+<footer class="lang en"><span class="cr"></span><b>ODDSIDIAN</b> · black paper, orange fire, one living map · <b>MIT</b> · your data stays on the phone</footer>
+
+</div>
+<script>
+function setlang(l,btn){
+ document.querySelectorAll('.langs button').forEach(b=>b.classList.remove('on'));
+ btn.classList.add('on');
+ document.querySelectorAll('.lang').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('.lang.'+l).forEach(x=>x.classList.add('on'));
+}
+</script>
+</body>
+</html>
