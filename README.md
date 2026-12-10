@@ -97,11 +97,18 @@ looks like after a week of agent work.
 1. **Omalauncher** (the launcher everything runs in):
    [Google Play](https://play.google.com/store/apps/details?id=dev.omalauncher) ·
    [APKPure](https://apkpure.com/omalauncher/dev.omalauncher)
-2. In Omalauncher: **Settings → Linux** — enable the proot Arch side (a few minutes).
-3. Drop the app into the widgets folder:
+2. In Omalauncher: **Settings → Linux** — this is the launcher itself raising a full
+   Arch Linux in a sandbox on your phone (proot, no root). First enable takes a few
+   minutes; the terminal and every app live inside it.
+3. Open the launcher **terminal**, paste and run:
    ```sh
    cp owl/ODDsidIan.owl ~/.config/omalauncher/widgets/
    ```
+   The app appears in the drawer instantly.
+
+   <img src="media/terminal.png" width="380" alt="terminal"/>
+
+   No terminal mood? Send the command to your agent in the bar — it installs it itself.
 4. First run: press **база** ("vault") — 23 demo notes of a fictional infra setup
    lay down and link themselves. Delete them and write your own.
 5. **Agents, auth out of the box** — pick a client in the launcher's bar, log in
