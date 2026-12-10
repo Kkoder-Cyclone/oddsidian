@@ -355,6 +355,9 @@ app "ODDsidIan" {
 when count(notes, n => contains(n.title, "oddsidian-id: ")) > 0 {
   notes = map(notes, n => contains(n.title, "oddsidian-id: ") && contains(n.title, "# ") ? { id: n.id, title: trim(sub(n.title, indexOf(n.title, "# ") + 2, 60)), body: n.body, tags: n.tags, upd: n.upd } : n)
 }
+when count(notes, n => contains(n.title, "oddsidian-id: ")) > 0 {
+  notes = map(notes, n => contains(n.title, "oddsidian-id: ") && contains(n.title, "# ") ? { id: n.id, title: trim(sub(n.title, indexOf(n.title, "# ") + 2, 60)), body: n.body, tags: n.tags, upd: n.upd } : n)
+}
   state view = "list"
   state editId = ""
   state q = ""
